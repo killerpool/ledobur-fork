@@ -153,7 +153,7 @@ if (is_null($product)) {
 									</thead>
 									<tbody>
 										<?php foreach ($product->productConfig as $config) { ?>
-											<tr data-price="<?php echo seoEscape($config->price); ?>" data-mode="<?php echo seoEscape(trim((string) $config->mode)); ?>" data-diameter="<?php echo seoEscape(trim((string) $config->diameter)); ?>" data-d="<?php echo seoEscape($config->diameter); ?>" data-mod="<?php echo seoEscape($config->getMod()); ?>" data-sku="<?php echo seoEscape($config->sku); ?>" data-name="<?php echo seoEscape($config->variantName($product)); ?>"<?php echo $config === $selectedConfig ? ' class="table-active"' : ''; ?>>
+											<tr data-price="<?php echo seoEscape($config->price); ?>" data-mode="<?php echo seoEscape(trim((string) $config->mode)); ?>" data-diameter="<?php echo seoEscape(trim((string) $config->diameter)); ?>" data-d="<?php echo seoEscape($config->diameter); ?>" data-mod="<?php echo seoEscape($config->getMod()); ?>" data-sku="<?php echo seoEscape($config->sku); ?>" data-rotation="<?php echo seoEscape($config->orderRotation($product)); ?>" data-name="<?php echo seoEscape($config->variantName($product)); ?>"<?php echo $config === $selectedConfig ? ' class="table-active"' : ''; ?>>
 												<th scope="row" class="text-right"><?php echo seoEscape($config->diameter); ?> мм</th>
 												<td><?php echo seoEscape($config->mode); ?></td>
 												<td><?php echo seoEscape($config->price); ?> руб.</td>

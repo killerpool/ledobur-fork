@@ -30,6 +30,24 @@ class ProductTest extends TestCase
         $this->assertSame("20000&&130", $sport->getConfig("130")->toCode());
     }
 
+    public function testOrderRotationDefaultsToLeftWhenRightIsNotChosen()
+    {
+        $configs = array(
+            new ProductConfig(17900, 130, NULL, false, array("mod" => "base")),
+            new ProductConfig(19900, 130, "Правое вращение", false, array("mod" => "right")),
+            new ProductConfig(20900, 130, "Правое вращение «НА ОСИ»", false, array("mod" => "right-axis")),
+            new ProductConfig(21900, 130, "Северный (шнек 700 мм)", false, array("mod" => "north"))
+        );
+        $product = new Product("sport", "\"Спорт\"", "Ледобур", $configs, false);
+        $this->assertSame("левого вращения", $configs[0]->orderRotation($product));
+        $this->assertSame("правого вращения", $configs[1]->orderRotation($product));
+        $this->assertSame("правого вращения «НА ОСИ»", $configs[2]->orderRotation($product));
+        $this->assertSame("левого вращения, северный (шнек 700 мм)", $configs[3]->orderRotation($product));
+
+        $sport = $this->products()->getProduct("sport");
+        $this->assertSame("", $sport->getConfig("130")->orderRotation($sport), "no right rotation offered: nothing to choose");
+    }
+
     public function testForkConfigsDescribeDimensionsNotHoleDiameter()
     {
         $fork = $this->products()->getProduct("fork");

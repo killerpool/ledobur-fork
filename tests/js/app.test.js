@@ -36,11 +36,11 @@ test("formatPrice groups thousands like Util::formatPrice", () => {
 
 test("readConfigRow reads data attributes and trims them", () => {
     const config = app.readConfigRow(row({ "data-price": "21800", "data-mode": " Правое вращение ", "data-diameter": "130 ", "data-sku": "SPT-130", "data-name": "Ледобур" }));
-    assert.deepEqual(config, { price: "21800", mode: "Правое вращение", diameter: "130", sku: "SPT-130", name: "Ледобур" });
+    assert.deepEqual(config, { price: "21800", mode: "Правое вращение", diameter: "130", sku: "SPT-130", rotation: "", name: "Ледобур" });
 });
 
 test("readConfigRow tolerates missing attributes", () => {
-    assert.deepEqual(app.readConfigRow(row({})), { price: "", mode: "", diameter: "", sku: "", name: "" });
+    assert.deepEqual(app.readConfigRow(row({})), { price: "", mode: "", diameter: "", sku: "", rotation: "", name: "" });
 });
 
 test("a mode containing an ampersand survives (no packed price&mode&diameter string)", () => {

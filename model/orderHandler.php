@@ -83,9 +83,19 @@ class OrderHandler
         return $result;
     }
 
+    // В тексте письма кавычки не нужно экранировать: &quot; владелец видел бы словом, а не знаком.
+    private static function plainQuotes($escaped)
+    {
+        return str_replace(array("&quot;", "&#039;"), array('"', "'"), $escaped);
+    }
+
     // Значения уже экранированы (htmlspecialchars). Формат письма не менять: владелец разбирает его глазами.
     public static function buildMail($orderProduct, $name, $email, $quantity, $phone, $comment, array $cc)
     {
+        $orderProduct = self::plainQuotes($orderProduct);
+        $name = self::plainQuotes($name);
+        $phone = self::plainQuotes($phone);
+        $comment = self::plainQuotes($comment);
         $subject = str_ireplace(array("\r", "\n", '%0A', '%0D'), '', "Заказ с сайта ledobur.com на " . html_entity_decode($orderProduct, ENT_QUOTES | ENT_HTML401, 'UTF-8'));
         $messageHeader = "<html><head><title>Заказ на " . $orderProduct . "</title></head><body>";
         $messageHeader .= "<p>/// НОВЫЙ ЗАКАЗ С САЙТА LEDOBUR.COM<br/>/// ОТВЕЧАТЬ НА ПОЧТУ ЗАКАЗЧИКА (указано ниже)</p>";

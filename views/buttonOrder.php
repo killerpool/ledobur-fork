@@ -1,4 +1,7 @@
 <?php
+// Переменные приходят из pageProduct.php (include).
+/** @var model\Product $product */
+/** @var model\ProductConfig|null $selectedConfig */
 // Выбранная конфигурация (?d=...&mod=...) или предпочтительная; задаётся в pageProduct.php.
 $orderConfig = $selectedConfig ?? $product->getPreferredConfig();
 // После ошибки заказа возвращаем введённые значения; иначе поля пустые.
@@ -33,6 +36,10 @@ if ($orderKind !== "") {
     $orderTitle = "Шнек титановый";
 } else {
     $orderProductValue = "Ледобур титановый на " . $orderConfig->diameter . " мм - " . $product->displayName;
+    $orderRotation = $orderConfig->orderRotation($product);
+    if ($orderRotation !== "") {
+        $orderProductValue .= ", " . $orderRotation;
+    }
     $orderTitle = $product->displayName;
 }
 ?>

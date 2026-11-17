@@ -89,6 +89,23 @@ test("choosing a configuration updates the price, the modal and the order text",
     assert.equal(calls.history[0][2], "?name=sport&d=150", "the address reflects the choice");
 });
 
+test("the rotation chosen on the page goes into the order text", () => {
+    const rows = [
+        configRow({ "data-price": "20000", "data-mode": "", "data-diameter": "130", "data-sku": "SPT-130", "data-rotation": "левого вращения", "data-name": "Спорт 130" }),
+        configRow({ "data-price": "21000", "data-mode": "Правое вращение", "data-diameter": "130", "data-sku": "SPT-130-R", "data-rotation": "правого вращения", "data-name": "Спорт 130 R" })
+    ];
+    const { byId } = setup(rows);
+    for (const id of ["productPriceLabel", "productConfigDropdown", "modalOrderPrice", "modalOrderConfigCode", "modalOrderConfigMode"]) {
+        byId[id] = element(id);
+    }
+    byId.modalOrderProduct = element("modalOrderProduct", { "data-displayname": "\"Спорт\"" });
+    freshApp().initProductConfig();
+    rows[0].fire("click");
+    assert.equal(byId.modalOrderProduct.value, "Ледобур титановый на 130 мм - \"Спорт\", левого вращения");
+    rows[1].fire("click");
+    assert.equal(byId.modalOrderProduct.value, "Ледобур титановый на 130 мм - \"Спорт\", правого вращения");
+});
+
 test("no separator comma in the order dialog when the configuration has no mode", () => {
     const rows = [configRow({ "data-price": "20000", "data-mode": "", "data-diameter": "100", "data-sku": "S", "data-name": "С" })];
     const { byId } = setup(rows);

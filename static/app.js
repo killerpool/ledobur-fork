@@ -15,6 +15,7 @@ function readConfigRow(row) {
         mode: (row.getAttribute("data-mode") || "").trim(),
         diameter: (row.getAttribute("data-diameter") || "").trim(),
         sku: row.getAttribute("data-sku") || "",
+        rotation: (row.getAttribute("data-rotation") || "").trim(),
         name: row.getAttribute("data-name") || ""
     };
 }
@@ -218,7 +219,7 @@ function initProductConfig() {
                     modalOrderTitle.textContent = modalOrderProduct.value;
                 }
             } else {
-                modalOrderProduct.value = "Ледобур титановый " + shortDescription + " - " + modalOrderProduct.getAttribute("data-displayname");
+                modalOrderProduct.value = "Ледобур титановый " + shortDescription + " - " + modalOrderProduct.getAttribute("data-displayname") + (config.rotation ? ", " + config.rotation : "");
             }
             if (modalOrderConfigCode) {
                 modalOrderConfigCode.textContent = shortDescription;

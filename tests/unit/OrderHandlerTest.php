@@ -83,6 +83,20 @@ class OrderHandlerTest extends TestCase
         $this->assertSame("MIME-Version: 1.0\r\nContent-type:text/html;charset=UTF-8\r\nFrom: <info@ledobur.com>\r\nCc: cc1@example.test,cc2@example.test\r\n", $mail["headers"]);
     }
 
+    public function testQuotesAreRealCharactersNotEntities()
+    {
+        $this->handler()->handle($this->post(array(
+            "modalOrderProduct" => 'Ледобур титановый на 130 мм - "Спорт", левого вращения',
+            "modalOrderComment" => 'Ножи "Тонар" и <b>'
+        )), $this->product());
+        $mail = $this->sent[0];
+        $this->assertSame('Заказ с сайта ledobur.com на Ледобур титановый на 130 мм - "Спорт", левого вращения', $mail["subject"]);
+        $this->assertContains('<strong>Ледобур титановый на 130 мм - "Спорт", левого вращения</strong>', $mail["message"]);
+        $this->assertContains('Ножи "Тонар" и &lt;b&gt;', $mail["message"]);
+        $this->assertNotContains("quot", $mail["message"]);
+        $this->assertNotContains("quot", $mail["subject"]);
+    }
+
     public function testInputsThatUsedToBeRejectedAreSent()
     {
         // Регрессия B2: эти тексты раньше принимались за ссылки.

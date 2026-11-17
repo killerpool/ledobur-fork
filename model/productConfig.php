@@ -85,6 +85,26 @@ class ProductConfig
         return $this->getMod() === "base";
     }
 
+    // Вращение для строки заказа: «левого вращения», «правого вращения». Выбор есть только у ледобуров с «правым»
+    // вращением; если клиент не выбрал правое, значит левое (без mode, у «Северного» и т.п.). Иначе пусто.
+    public function orderRotation(Product $product)
+    {
+        $hasChoice = false;
+        foreach ($product->productConfig as $config) {
+            if (strpos((string) $config->mod, "right") === 0) {
+                $hasChoice = true;
+            }
+        }
+        if (!$hasChoice) {
+            return "";
+        }
+        $mode = trim((string) $this->mode);
+        if (Util::startsWith($mode, "Правое вращение")) {
+            return "правого вращения" . substr($mode, strlen("Правое вращение"));
+        }
+        return $mode === "" ? "левого вращения" : "левого вращения, " . Util::lowerFirst($mode);
+    }
+
     // «Ледобур титановый «Спорт» 130 мм, правое вращение»; у вил только название.
     public function variantName(Product $product)
     {
