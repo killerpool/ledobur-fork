@@ -1,0 +1,54 @@
+User-agent: Mediapartners-Google
+Disallow:
+
+User-agent: GoogleBot       # правила для Google (комментарии не дублирую)
+Disallow: /README.md
+Disallow: /gulpfile.js
+Disallow: /node_modules
+Disallow: /package.json
+Disallow: /scss
+Disallow: /views
+Disallow: /model
+Disallow: /package-lock.json
+Disallow: /postcss.config.js
+Allow: /*/*.js
+Allow: /*/*.css
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.gif
+
+User-agent: Yandex          # правила для Яндекса (комментарии не дублирую)
+Disallow: /README.md
+Disallow: /gulpfile.js
+Disallow: /node_modules
+Disallow: /package.json
+Disallow: /scss
+Disallow: /views
+Disallow: /model
+Disallow: /package-lock.json
+Disallow: /postcss.config.js
+Allow: /*/*.js
+Allow: /*/*.css
+Allow: /*.png
+Allow: /*.jpg
+Allow: /*.jpeg
+Allow: /*.gif
+
+Clean-Param: utm_source&utm_medium&utm_campaign # Яндекс рекомендует не закрывать
+                            # от индексирования, а удалять параметры меток,
+                            # Google такие правила не поддерживает
+Clean-Param: openstat       # аналогично
+
+# Укажите один или несколько файлов Sitemap (дублировать для каждого User-agent
+# не нужно). Google XML Sitemap создает 2 карты сайта, как в примере ниже.
+
+
+# Укажите главное зеркало сайта, как в примере ниже (с WWW / без WWW, если HTTPS
+# то пишем протокол, если нужно указать порт, указываем). Команду Host понимает
+# Яндекс и Mail.RU, Google не учитывает.
+Host: https://ledobur.com
+Sitemap: https://ledobur.com/sitemap.xml
+
+User-agent: *
+Crawl-delay: 250

@@ -1,0 +1,16 @@
+<?php include "header/head.php"; ?>
+<header>
+    <?php include "header/logo.php"; ?>
+    <div class="d-block d-md-none">
+        <h4 class="p-3 mb-2 bg-light text-dark">
+            <p><small>Изготовим ваши изделия из высокопрочного титана</p>Подробнее здесь: <a href="mailto:imuseev@mail.ru">imuseev@mail.ru</a></small></h4>
+    </div>
+    <div class="image-text d-none d-md-flex hero-bg" style="background-image: url('../images/header-bur.jpg'); background-size: cover; background-position: center; height: 75vh;">
+        <div class="container align-self-start py-5">
+            <h3 class="p-3 mt-3 mb-2 text-dark w-50" style="background-color: rgba(248, 249, 250, 0.85);">
+                <p><small>Изготовим ваши изделия из высокопрочного титана</p>Подробнее здесь: <a href="mailto:imuseev@mail.ru">imuseev@mail.ru</a></small></h3>
+            <p><a href="/product" class="btn btn-purple mt-4">Продукция</a></p>
+        </div>
+    </div>
+</header>
+<main>
