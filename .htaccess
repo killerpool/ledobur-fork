@@ -1,23 +1,41 @@
-# BEGIN WordPress
-# Строки между `BEGIN WordPress` и `END WordPress` были созданы автоматически.
-# Они могут быть изменены только фильтрами WordPress.
-# Все изменения между этими отметками будут перезаписаны.
+# Служебные файлы не отдаём. Правила стоят выше маршрутизации: существующий файл Apache иначе отдаёт напрямую.
+# На Apache 2.2 нет mod_authz_core, там работает старый синтаксис.
+<FilesMatch "\.(json|md|sh|lock|log|bak|backup|tmp)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /
+
+# Адрес сайта один: https://ledobur.com. Редирект www и http стоит выше маршрутизации,
+# иначе он сработал бы только для существующих файлов. Заголовок X-Forwarded-Proto нужен, если хостинг стоит за прокси.
+SetEnvIf X-Forwarded-Proto https SERVER_PORT=443
+SetEnvIf X-Forwarded-Proto https HTTPS=on
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
+
+# Код, данные и документация закрыты целиком; скрытые файлы тоже (кроме .well-known для выпуска сертификатов).
+RewriteRule ^(?:\.git|model|views|products|docs|cgi-bin|tests|tools)(?:/|$) - [F,L]
+RewriteRule ^(?:config\.json|ledobur-secrets\.php|composer\.(?:json|lock))$ - [F,L]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (?:^|/)\. - [F,L]
+
+# Существующие файлы и папки отдаются как есть, остальное обрабатывает index.php.
 RewriteRule ^index\.php$ - [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.php [L]
 </IfModule>
-
-# END WordPress
-
-RewriteEngine on
-SetEnvIf X-Forwarded-Proto https SERVER_PORT=443
-SetEnvIf X-Forwarded-Proto https HTTPS=on
-RewriteCond %{HTTP:HTTPS} !=on [NC]
-RewriteRule ^(.*)$ https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
 
 # Video support
 AddType video/ogg .ogv

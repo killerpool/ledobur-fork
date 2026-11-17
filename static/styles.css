@@ -8767,6 +8767,13 @@ h5 {
 h1 {
   font-family: "Rubik Mono One", sans-serif;
 }
+.logo-title {
+  font-family: "Rubik Mono One", sans-serif;
+}
+h1.h2,
+h1.h3 {
+  font-family: "Oswald", sans-serif;
+}
 .image-text {
   background-repeat: no-repeat;
   background-size: cover;
@@ -8783,9 +8790,37 @@ h1 {
 }
 .product__image {
   width: 250px;
+  height: auto;
+}
+picture {
+  display: contents;
 }
 .product-sm {
+  /* Карточки «Другие ледобуры» одной ширины: три в ряд на планшете, пять на широком экране. */
+  flex: 0 0 calc(33.333% - 1rem);
   width: auto;
+}
+@media (min-width: 992px) {
+  .product-sm {
+    flex-basis: calc(20% - 1rem);
+  }
+}
+/* Кнопка «Подробнее» внизу карточки. В этой сборке Bootstrap у .card-body нет flex: 1 1 auto, поэтому задаём его здесь. */
+.product .card-body,
+.product-sm .card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.product .card-body .btn,
+.product-sm .card-body .btn {
+  margin-top: auto;
+  align-self: center;
+}
+/* Строка рейтинга занимает место и у товаров без отзывов: заголовки и кнопки не прыгают. */
+.product .card-text,
+.product-sm .card-text {
+  min-height: 1.5rem;
 }
 .product-sm .product__image {
   height: 200px;

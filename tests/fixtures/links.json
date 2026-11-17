@@ -1,0 +1,19 @@
+[
+    { "text": "Длина шнека 1.5 м", "link": false },
+    { "text": "пишите ivan@mail.ru", "link": false },
+    { "text": "ivan.petrov@mail.ru", "link": false },
+    { "text": "Ivanov I.I.", "link": false },
+    { "text": "+7 912.857.17.28", "link": false },
+    { "text": "Диаметр 130.5 мм, вес 1.2 кг", "link": false },
+    { "text": "Заказ №5. Спасибо.", "link": false },
+    { "text": "", "link": false },
+    { "text": "http://x.ru", "link": true },
+    { "text": "https://example.org/path?a=1", "link": true },
+    { "text": "смотрите www.example", "link": true },
+    { "text": "shop.ru", "link": true },
+    { "text": "buy at shop.ru, now", "link": true },
+    { "text": "Заходи на site.com.", "link": true },
+    { "text": "мой-сайт.рф/page", "link": true },
+    { "text": "тут: example.net/абв", "link": true },
+    { "text": "SHOP.RU", "link": true }
+]

@@ -4,53 +4,93 @@
         "displayName": "\"Стандарт\"",
         "shortDescription": "Ледобур титановый - \"Стандарт\"",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части: 1100 мм\r\nДлина навивки шнека: 600 мм\r\nПоставляется с ножами фирма &#34;Неро&#34; или &#34;Тонар&#34",
+        "code": "STD",
+        "seoName": "Ледобур титановый «Стандарт»",
+        "category": "ice-auger",
+        "subcategory": "knives-tonar-nero",
+        "specs": {
+            "augerLengthMm": 1100,
+            "flightLengthMm": 600,
+            "knives": "«Неро» или «Тонар»"
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 17400,
-                "diameter": 100
+                "diameter": 100,
+                "mod": "base",
+                "sku": "STD-100",
+                "weightKg": null
             },
             {
                 "price": 18600,
                 "diameter": 100,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "STD-100-R",
+                "weightKg": null
             },
             {
                 "price": 17900,
-                "diameter": 110
+                "diameter": 110,
+                "mod": "base",
+                "sku": "STD-110",
+                "weightKg": null
             },
             {
                 "price": 19300,
                 "diameter": 110,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "STD-110-R",
+                "weightKg": null
             },
             {
                 "price": 19100,
                 "diameter": 130,
-                "preferred": true
+                "preferred": true,
+                "mod": "base",
+                "sku": "STD-130",
+                "weightKg": null
             },
             {
                 "price": 20500,
                 "diameter": 130,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "STD-130-R",
+                "weightKg": null
             },
             {
                 "price": 20800,
-                "diameter": 150
+                "diameter": 150,
+                "mod": "base",
+                "sku": "STD-150",
+                "weightKg": null
             },
             {
                 "price": 22200,
                 "diameter": 150,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "STD-150-R",
+                "weightKg": null
             },
             {
                 "price": 19900,
                 "diameter": 130,
-                "mode": "Северный (шнек 700 мм)"
+                "mode": "Северный (шнек 700 мм)",
+                "mod": "north",
+                "sku": "STD-130-N",
+                "weightKg": null
             },
             {
                 "price": 21800,
                 "diameter": 150,
-                "mode": "Северный (шнек 700 мм)"
+                "mode": "Северный (шнек 700 мм)",
+                "mod": "north",
+                "sku": "STD-150-N",
+                "weightKg": null
             }
         ]
     },
@@ -59,47 +99,84 @@
         "displayName": "\"Спорт\"",
         "shortDescription": "Ледобур титановый - \"Спорт\"",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части с головкой 1100 мм\r\nДлина спирали шнека 800 мм (типовой вариант) \r\nПоставка в комплекте с ножами фирмы &#34;Тонар&#34; Неро&#34",
+        "code": "SPT",
+        "seoName": "Ледобур титановый «Спорт»",
+        "category": "ice-auger",
+        "subcategory": "knives-tonar-nero",
+        "specs": {
+            "augerLengthMm": 1100,
+            "flightLengthMm": 800,
+            "knives": "«Тонар», «Неро»"
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 17900,
-                "diameter": 90
+                "diameter": 90,
+                "mod": "base",
+                "sku": "SPT-90",
+                "weightKg": null
             },
             {
                 "price": 19200,
-                "diameter": 100
+                "diameter": 100,
+                "mod": "base",
+                "sku": "SPT-100",
+                "weightKg": null
             },
             {
                 "price": 20600,
                 "diameter": 100,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "SPT-100-R",
+                "weightKg": null
             },
             {
                 "price": 19700,
-                "diameter": 110
+                "diameter": 110,
+                "mod": "base",
+                "sku": "SPT-110",
+                "weightKg": null
             },
             {
                 "price": 21100,
                 "diameter": 110,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "SPT-110-R",
+                "weightKg": null
             },
             {
                 "price": 20400,
                 "diameter": 130,
-                "preferred": true
+                "preferred": true,
+                "mod": "base",
+                "sku": "SPT-130",
+                "weightKg": null
             },
             {
                 "price": 21800,
                 "diameter": 130,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "SPT-130-R",
+                "weightKg": null
             },
             {
                 "price": 21900,
-                "diameter": 150
+                "diameter": 150,
+                "mod": "base",
+                "sku": "SPT-150",
+                "weightKg": null
             },
             {
                 "price": 23500,
                 "diameter": 150,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "SPT-150-R",
+                "weightKg": null
             }
         ]
     },
@@ -108,67 +185,111 @@
         "displayName": "\"Телескоп\"",
         "shortDescription": "Ледобур титановый - \"Телескоп\"",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части с головкой максимально 1500 мм, в сложенном виде 1000 мм\r\nЛедобуры изготавливаются с левым (против часовой стрелки) или правым (по часовой стрелке) вращением",
+        "code": "TEL",
+        "seoName": "Ледобур титановый «Телескоп»",
+        "category": "ice-auger",
+        "subcategory": "knives-tonar-nero",
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 19600,
-                "diameter": 90
+                "diameter": 90,
+                "mod": "base",
+                "sku": "TEL-90",
+                "weightKg": null
             },
             {
                 "price": 21300,
-                "diameter": 100
+                "diameter": 100,
+                "mod": "base",
+                "sku": "TEL-100",
+                "weightKg": null
             },
             {
                 "price": 22400,
                 "diameter": 100,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "TEL-100-R",
+                "weightKg": null
             },
             {
                 "price": 23400,
                 "diameter": 100,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "TEL-100-RA",
+                "weightKg": null
             },
             {
                 "price": 22700,
-                "diameter": 110
+                "diameter": 110,
+                "mod": "base",
+                "sku": "TEL-110",
+                "weightKg": null
             },
             {
                 "price": 23500,
                 "diameter": 110,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "TEL-110-R",
+                "weightKg": null
             },
             {
                 "price": 24600,
                 "diameter": 110,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "TEL-110-RA",
+                "weightKg": null
             },
             {
                 "price": 23900,
                 "diameter": 130,
-                "preferred": true
+                "preferred": true,
+                "mod": "base",
+                "sku": "TEL-130",
+                "weightKg": null
             },
             {
                 "price": 24800,
                 "diameter": 130,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "TEL-130-R",
+                "weightKg": null
             },
             {
                 "price": 26700,
                 "diameter": 130,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "TEL-130-RA",
+                "weightKg": null
             },
             {
                 "price": 25400,
-                "diameter": 150
+                "diameter": 150,
+                "mod": "base",
+                "sku": "TEL-150",
+                "weightKg": null
             },
             {
                 "price": 26700,
                 "diameter": 150,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "TEL-150-R",
+                "weightKg": null
             },
             {
                 "price": 28400,
                 "diameter": 150,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "TEL-150-RA",
+                "weightKg": null
             }
         ]
     },
@@ -177,67 +298,114 @@
         "displayName": "\"Арктика\"",
         "shortDescription": "Ледобур титановый телескопический - \"Арктика\"",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части: до 2000 мм\r\nДлина навивки шнека: 800 мм\r\nДлина ледобура в походном положении 1100 мм",
+        "code": "ARC",
+        "seoName": "Ледобур титановый телескопический «Арктика»",
+        "category": "ice-auger",
+        "subcategory": "knives-tonar-nero",
+        "specs": {
+            "flightLengthMm": 800
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 21900,
-                "diameter": 90
+                "diameter": 90,
+                "mod": "base",
+                "sku": "ARC-90",
+                "weightKg": null
             },
             {
                 "price": 23500,
-                "diameter": 100
+                "diameter": 100,
+                "mod": "base",
+                "sku": "ARC-100",
+                "weightKg": null
             },
             {
                 "price": 24970,
                 "diameter": 100,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "ARC-100-R",
+                "weightKg": null
             },
             {
                 "price": 25600,
                 "diameter": 100,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "ARC-100-RA",
+                "weightKg": null
             },
             {
                 "price": 24970,
-                "diameter": 110
+                "diameter": 110,
+                "mod": "base",
+                "sku": "ARC-110",
+                "weightKg": null
             },
             {
                 "price": 26300,
                 "diameter": 110,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "ARC-110-R",
+                "weightKg": null
             },
             {
                 "price": 27100,
                 "diameter": 110,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "ARC-110-RA",
+                "weightKg": null
             },
             {
                 "price": 26950,
                 "diameter": 130,
-                "preferred": true
+                "preferred": true,
+                "mod": "base",
+                "sku": "ARC-130",
+                "weightKg": null
             },
             {
                 "price": 28500,
                 "diameter": 130,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "ARC-130-R",
+                "weightKg": null
             },
             {
                 "price": 30300,
                 "diameter": 130,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "ARC-130-RA",
+                "weightKg": null
             },
             {
                 "price": 29800,
-                "diameter": 150
+                "diameter": 150,
+                "mod": "base",
+                "sku": "ARC-150",
+                "weightKg": null
             },
             {
                 "price": 31200,
                 "diameter": 150,
-                "mode": "Правое вращение"
+                "mode": "Правое вращение",
+                "mod": "right",
+                "sku": "ARC-150-R",
+                "weightKg": null
             },
             {
                 "price": 32200,
                 "diameter": 150,
-                "mode": "Правое вращение «НА ОСИ»"
+                "mode": "Правое вращение «НА ОСИ»",
+                "mod": "right-axis",
+                "sku": "ARC-150-RA",
+                "weightKg": null
             }
         ]
     },
@@ -246,68 +414,114 @@
         "displayName": "Heinola (Рапала)",
         "shortDescription": "Ледобур титановый - Под головку Heinola (Рапала)",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части с головкой 1050 мм\r\nДлина спирали шнека 800 мм (типовой вариант) \r\nДля ледобура применяется режущая головка Heinola (Рапала) (в комплект не входит)",
+        "code": "HNL",
+        "seoName": "Ледобур титановый под головку Heinola (Рапала)",
+        "category": "ice-auger",
+        "subcategory": "head-heinola",
+        "specs": {
+            "augerLengthMm": 1050,
+            "flightLengthMm": 800,
+            "head": "Heinola (Рапала)"
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 18300,
                 "diameter": 100,
-                "mode": "Стандартный"
+                "mode": "Стандартный",
+                "mod": "standard",
+                "sku": "HNL-100-STD",
+                "weightKg": null
             },
             {
                 "price": 18900,
                 "diameter": 115,
-                "mode": "Стандартный"
+                "mode": "Стандартный",
+                "mod": "standard",
+                "sku": "HNL-115-STD",
+                "weightKg": null
             },
             {
                 "price": 19700,
                 "diameter": 135,
                 "mode": "Стандартный",
-                "preferred": true
+                "preferred": true,
+                "mod": "standard",
+                "sku": "HNL-135-STD",
+                "weightKg": null
             },
             {
                 "price": 21100,
                 "diameter": 155,
-                "mode": "Стандартный"
+                "mode": "Стандартный",
+                "mod": "standard",
+                "sku": "HNL-155-STD",
+                "weightKg": null
             },
             {
                 "price": 19030,
                 "diameter": 100,
-                "mode": "Спортивный"
+                "mode": "Спортивный",
+                "mod": "sport",
+                "sku": "HNL-100-SP",
+                "weightKg": null
             },
             {
                 "price": 19700,
                 "diameter": 115,
-                "mode": "Спортивный"
+                "mode": "Спортивный",
+                "mod": "sport",
+                "sku": "HNL-115-SP",
+                "weightKg": null
             },
             {
                 "price": 20400,
                 "diameter": 135,
                 "mode": "Спортивный",
-                "preferred": true
+                "preferred": true,
+                "mod": "sport",
+                "sku": "HNL-135-SP",
+                "weightKg": null
             },
             {
                 "price": 21900,
                 "diameter": 155,
-                "mode": "Спортивный"
+                "mode": "Спортивный",
+                "mod": "sport",
+                "sku": "HNL-155-SP",
+                "weightKg": null
             },
             {
                 "price": 21500,
                 "diameter": 100,
-                "mode": "Телескопический"
+                "mode": "Телескопический",
+                "mod": "telescopic",
+                "sku": "HNL-100-TEL",
+                "weightKg": null
             },
             {
                 "price": 21900,
                 "diameter": 115,
-                "mode": "Телескопический"
+                "mode": "Телескопический",
+                "mod": "telescopic",
+                "sku": "HNL-115-TEL",
+                "weightKg": null
             },
             {
                 "price": 22700,
                 "diameter": 135,
-                "mode": "Телескопический"
+                "mode": "Телескопический",
+                "mod": "telescopic",
+                "sku": "HNL-135-TEL",
+                "weightKg": null
             },
             {
                 "price": 24100,
                 "diameter": 155,
-                "mode": "Телескопический"
+                "mode": "Телескопический",
+                "mod": "telescopic",
+                "sku": "HNL-155-TEL",
+                "weightKg": null
             }
         ]
     },
@@ -316,78 +530,130 @@
         "displayName": "Mora Nova System",
         "shortDescription": "Ледобур титановый – Под головку Mora Nova System",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части с головкой: 1150 мм\r\nДлина навивки шнека: 800 мм\r\nДля ледобура применяется режущая головка Mora Nova System (в комплект не входит)",
+        "code": "NOVA",
+        "seoName": "Ледобур титановый под головку Mora Nova System",
+        "category": "ice-auger",
+        "subcategory": "head-mora",
+        "specs": {
+            "augerLengthMm": 1150,
+            "flightLengthMm": 800,
+            "head": "Mora Nova System"
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 19600,
                 "diameter": 110,
-                "mode": "Спортивный"
+                "mode": "Спортивный",
+                "mod": "sport",
+                "sku": "NOVA-110-SP",
+                "weightKg": null
             },
             {
                 "price": 21100,
                 "diameter": 130,
+                "mode": "Спортивный",
                 "preferred": true,
-                "mode": "Спортивный"
+                "mod": "sport",
+                "sku": "NOVA-130-SP",
+                "weightKg": null
             },
             {
                 "price": 23100,
                 "diameter": 160,
-                "mode": "Спортивный"
+                "mode": "Спортивный",
+                "mod": "sport",
+                "sku": "NOVA-160-SP",
+                "weightKg": null
             },
             {
                 "price": 22950,
                 "diameter": 150,
-                "mode": "Спортивный (Моra Ice Bee)"
+                "mode": "Спортивный (Mora Ice Bee)",
+                "mod": "sport-icebee",
+                "sku": "NOVA-150-SPIB",
+                "weightKg": null
             },
             {
                 "price": 22100,
                 "diameter": 110,
-                "mode": "Телескопический"
+                "mode": "Телескопический",
+                "mod": "telescopic",
+                "sku": "NOVA-110-TEL",
+                "weightKg": null
             },
             {
                 "price": 23100,
                 "diameter": 130,
-                "mode": "Телескопический"
+                "mode": "Телескопический",
+                "mod": "telescopic",
+                "sku": "NOVA-130-TEL",
+                "weightKg": null
             },
             {
                 "price": 25400,
                 "diameter": 160,
-                "mode": "Телескопический"
+                "mode": "Телескопический",
+                "mod": "telescopic",
+                "sku": "NOVA-160-TEL",
+                "weightKg": null
             },
             {
                 "price": 26800,
                 "diameter": 160,
-                "mode": "Телескопический (НА ОСИ)"
+                "mode": "Телескопический (НА ОСИ)",
+                "mod": "telescopic-axis",
+                "sku": "NOVA-160-TELA",
+                "weightKg": null
             },
             {
                 "price": 29970,
                 "diameter": 150,
-                "mode": "Телескопический (Моra Ice Bee)"
+                "mode": "Телескопический (Mora Ice Bee)",
+                "mod": "telescopic-icebee",
+                "sku": "NOVA-150-TELIB",
+                "weightKg": null
             },
             {
                 "price": 25200,
                 "diameter": 110,
-                "mode": "Арктика"
+                "mode": "Арктика",
+                "mod": "arctica",
+                "sku": "NOVA-110-ARC",
+                "weightKg": null
             },
             {
                 "price": 26950,
                 "diameter": 130,
+                "mode": "Арктика",
                 "preferred": true,
-                "mode": "Арктика"
+                "mod": "arctica",
+                "sku": "NOVA-130-ARC",
+                "weightKg": null
             },
             {
                 "price": 30030,
                 "diameter": 160,
-                "mode": "Арктика"
+                "mode": "Арктика",
+                "mod": "arctica",
+                "sku": "NOVA-160-ARC",
+                "weightKg": null
             },
             {
                 "price": 31500,
                 "diameter": 160,
-                "mode": "Арктика (НА ОСИ)"
+                "mode": "Арктика (НА ОСИ)",
+                "mod": "arctica-axis",
+                "sku": "NOVA-160-ARCA",
+                "weightKg": null
             },
             {
                 "price": 29300,
                 "diameter": 150,
-                "mode": "Арктика (Моra Ice Bee)"
+                "mode": "Арктика (Mora Ice Bee)",
+                "mod": "arctica-icebee",
+                "sku": "NOVA-150-ARCIB",
+                "weightKg": null
             }
         ]
     },
@@ -396,52 +662,89 @@
         "displayName": "Шнек («Тонар»/«Неро»)",
         "shortDescription": "Шнек титановый под ножи «Тонар», «Неро»",
         "description": "Материал: Титановый сплав\r\nДлина трубы шнека в типовом варианте 1600 мм\r\nДлина спирали шнека в типовом варианте 800 мм\r\nНа шнек устанавливаются российские ножи «Тонар», «Неро» (входят в комплект).",
+        "code": "SHN",
+        "seoName": "Шнек титановый под ножи «Тонар», «Неро»",
+        "category": "auger-flight",
+        "subcategory": "flight-knives",
+        "specs": {
+            "augerLengthMm": 1600,
+            "flightLengthMm": 800,
+            "knives": "«Тонар», «Неро»"
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 16400,
                 "diameter": 90,
-                "mode": "Левого вращения, 1000/800 мм"
+                "mode": "Левого вращения, 1000/800 мм",
+                "mod": "left",
+                "sku": "SHN-90-L",
+                "weightKg": null
             },
             {
                 "price": 18400,
                 "diameter": 100,
+                "mode": "Правого вращения 1000/800 мм",
                 "preferred": true,
-                "mode": "Правого вращения 1000/800 мм"
+                "mod": "right",
+                "sku": "SHN-100-R",
+                "weightKg": null
             },
             {
                 "price": 19100,
                 "diameter": 110,
-                "mode": "Правого вращения 1000/800 мм"
+                "mode": "Правого вращения 1000/800 мм",
+                "mod": "right",
+                "sku": "SHN-110-R",
+                "weightKg": null
             },
             {
                 "price": 20400,
                 "diameter": 130,
-                "mode": "Правого вращения 1000/800 мм"
+                "mode": "Правого вращения 1000/800 мм",
+                "mod": "right",
+                "sku": "SHN-130-R",
+                "weightKg": null
             },
             {
                 "price": 21700,
                 "diameter": 150,
-                "mode": "Правого вращения 1000/800 мм"
+                "mode": "Правого вращения 1000/800 мм",
+                "mod": "right",
+                "sku": "SHN-150-R",
+                "weightKg": null
             },
             {
                 "price": 27700,
                 "diameter": 180,
-                "mode": "Правого вращения 1000/800 мм, ножи «Тонар»"
+                "mode": "Правого вращения 1000/800 мм, ножи «Тонар»",
+                "mod": "right-tonar",
+                "sku": "SHN-180-RT",
+                "weightKg": null
             },
             {
                 "price": 30300,
                 "diameter": 180,
-                "mode": "Правого вращения 1000/800 мм, ножи «Неро», выполнены «Скосы» и установлен центральный нож"
+                "mode": "Правого вращения 1000/800 мм, ножи «Неро», выполнены «Скосы» и установлен центральный нож",
+                "mod": "right-nero",
+                "sku": "SHN-180-RN",
+                "weightKg": null
             },
             {
                 "price": 30700,
                 "diameter": 200,
-                "mode": "Правого вращения 1000/800 мм, ножи «Тонар»"
+                "mode": "Правого вращения 1000/800 мм, ножи «Тонар»",
+                "mod": "right-tonar",
+                "sku": "SHN-200-RT",
+                "weightKg": null
             },
             {
                 "price": 33300,
                 "diameter": 200,
-                "mode": "Правого вращения 1000/800 мм, ножи «Неро», выполнены «Скосы» и установлен центральный нож"
+                "mode": "Правого вращения 1000/800 мм, ножи «Неро», выполнены «Скосы» и установлен центральный нож",
+                "mod": "right-nero",
+                "sku": "SHN-200-RN",
+                "weightKg": null
             }
         ]
     },
@@ -450,27 +753,51 @@
         "displayName": "Шнек (Хейнола/Рапала)",
         "shortDescription": "Шнек титановый под головку Хейнола, Рапала",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части с головкой в типовом варианте 1050 мм\r\nПод головку Хейнола, Рапала (HEINOLA, RAPALA UR STEEL).",
+        "code": "SHNH",
+        "seoName": "Шнек титановый под головку Heinola (Рапала)",
+        "category": "auger-flight",
+        "subcategory": "flight-heinola",
+        "specs": {
+            "augerLengthMm": 1050,
+            "head": "Heinola (Рапала)"
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 16800,
-                "diameter": 100
+                "diameter": 100,
+                "mod": "base",
+                "sku": "SHNH-100",
+                "weightKg": null
             },
             {
                 "price": 17500,
                 "diameter": 115,
-                "preferred": true
+                "preferred": true,
+                "mod": "base",
+                "sku": "SHNH-115",
+                "weightKg": null
             },
             {
                 "price": 18200,
-                "diameter": 135
+                "diameter": 135,
+                "mod": "base",
+                "sku": "SHNH-135",
+                "weightKg": null
             },
             {
                 "price": 19700,
-                "diameter": 155
+                "diameter": 155,
+                "mod": "base",
+                "sku": "SHNH-155",
+                "weightKg": null
             },
             {
                 "price": 26700,
-                "diameter": 205
+                "diameter": 205,
+                "mod": "base",
+                "sku": "SHNH-205",
+                "weightKg": null
             }
         ]
     },
@@ -480,37 +807,65 @@
         "shortDescription": "Шнек титановый под головки Мора, «Айсберг» (Россия, Тонар)",
         "description": "Материал: Титановый сплав\r\nДлина шнековой части с головкой в типовом варианте 1500 мм\r\nДлина навивки шнека: до 1300 мм (в типовом 800 мм)\r\nПод головки Мора (Mora), «Айсберг» (Россия, «Тонар»).",
         "isNew": false,
+        "code": "SHNM",
+        "seoName": "Шнек титановый под головки Mora, «Айсберг»",
+        "category": "auger-flight",
+        "subcategory": "flight-mora",
+        "specs": {
+            "augerLengthMm": 1500,
+            "flightLengthMm": 800,
+            "head": "Mora, «Айсберг»"
+        },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 17400,
                 "diameter": 110,
-                "mode": "Mora Nova System"
+                "mode": "Mora Nova System",
+                "mod": "nova",
+                "sku": "SHNM-110-NS",
+                "weightKg": null
             },
             {
                 "price": 19600,
                 "diameter": 130,
+                "mode": "Mora Nova System",
                 "preferred": true,
-                "mode": "Mora Nova System"
+                "mod": "nova",
+                "sku": "SHNM-130-NS",
+                "weightKg": null
             },
             {
                 "price": 20900,
                 "diameter": 160,
-                "mode": "Mora Nova System"
+                "mode": "Mora Nova System",
+                "mod": "nova",
+                "sku": "SHNM-160-NS",
+                "weightKg": null
             },
             {
                 "price": 20600,
                 "diameter": 150,
-                "mode": "Mora Ice Ice Bee"
+                "mode": "Mora Ice Bee",
+                "mod": "icebee",
+                "sku": "SHNM-150-IB",
+                "weightKg": null
             },
             {
                 "price": 32700,
                 "diameter": 200,
-                "mode": "Mora Strikemaster Lite-Flite"
+                "mode": "Mora Strikemaster Lite-Flite",
+                "mod": "strikemaster",
+                "sku": "SHNM-200-SM",
+                "weightKg": null
             },
             {
                 "price": 19600,
                 "diameter": 130,
-                "mode": "«Айсберг»"
+                "mode": "«Айсберг»",
+                "mod": "aysberg",
+                "sku": "SHNM-130-AYS",
+                "weightKg": null
             }
         ]
     },
@@ -520,11 +875,19 @@
         "shortDescription": "Вилы титановые усиленные",
         "description": "Вилы изготовлены из высокопрочного титанового сплава,\r\nСварка аргонодуговая с тройной защитой сварного шва.",
         "isNew": false,
+        "code": "FORK",
+        "seoName": "Вилы титановые усиленные",
+        "category": "fork",
+        "subcategory": "fork",
+        "updatedAt": "2026-11-17T08:33:51+01:00",
         "configs": [
             {
                 "price": 5900,
                 "diameter": 40,
-                "mode": "Длина 230 мм. Ширина 160 мм. Под черенок диаметром 32-40 мм. Масса 450 граммов"
+                "mode": "Длина 230 мм. Ширина 160 мм. Под черенок диаметром 32-40 мм. Масса 450 граммов",
+                "mod": "base",
+                "sku": "FORK-40",
+                "weightKg": null
             }
         ]
     }

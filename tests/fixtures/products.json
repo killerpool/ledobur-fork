@@ -1,0 +1,44 @@
+[
+    {
+        "name": "sport",
+        "displayName": "\"Спорт\"",
+        "shortDescription": "Ледобур титановый - \"Спорт\"",
+        "description": "Материал: Титановый сплав\r\nДлина шнековой части 1100 мм\nПоставка с ножами &#34;Тонар&#34; Неро&#34",
+        "code": "SPT",
+        "seoName": "Ледобур титановый «Спорт»",
+        "category": "ice-auger",
+        "subcategory": "knives-tonar-nero",
+        "specs": { "augerLengthMm": 1100 },
+        "updatedAt": "2026-11-17T08:33:51+01:00",
+        "configs": [
+            { "price": 20000, "diameter": 130, "mod": "base", "sku": "SPT-130", "preferred": true, "weightKg": 1.2 },
+            { "price": 18000, "diameter": 110, "mod": "base", "sku": "SPT-110", "weightKg": null },
+            { "price": 21000, "diameter": 130, "mode": "Левое вращение", "mod": "left", "sku": "SPT-130-L" },
+            { "price": 22000, "diameter": 150, "mode": "Тонар & Неро", "mod": "amp", "sku": "SPT-150-A", "weightKg": 1.6 }
+        ]
+    },
+    {
+        "name": "schnecke-mora",
+        "displayName": "Шнек Mora",
+        "shortDescription": "Шнек титановый под головку Mora",
+        "description": "Шнек под шуруповёрт",
+        "category": "auger-flight",
+        "subcategory": "flight-mora",
+        "configs": [
+            { "price": 9000, "diameter": 130, "mode": "Mora Nova System", "mod": "mora-nova", "sku": "SCH-M-130" },
+            { "price": 8000, "diameter": 110, "mode": "Mora Ice", "mod": "mora-ice", "sku": "SCH-M-110" }
+        ]
+    },
+    {
+        "name": "fork",
+        "displayName": "Вилы",
+        "shortDescription": "Вилы титановые усиленные",
+        "description": "Вилы из титанового сплава\r\nСварка аргонодуговая",
+        "isNew": false,
+        "category": "fork",
+        "subcategory": "fork",
+        "configs": [
+            { "price": 5900, "diameter": 40, "mode": "Длина 230 мм. Ширина 160 мм", "mod": "base", "sku": "FORK-40" }
+        ]
+    }
+]

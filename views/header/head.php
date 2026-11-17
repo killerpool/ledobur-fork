@@ -1,49 +1,81 @@
+<?php
+require_once __DIR__ . "/../../model/adminSession.php";
+require_once __DIR__ . "/../../model/productService.php";
+require_once __DIR__ . "/../../model/reviewService.php";
+require_once __DIR__ . "/../../model/seoMeta.php";
+require_once __DIR__ . "/../../model/shopConfig.php";
+
+use model\ProductService as ProductService;
+use model\ReviewService as ReviewService;
+use model\SeoMeta as SeoMeta;
+use model\ShopConfig as ShopConfig;
+
+// Сессию открываем только тем, у кого она уже есть (администратор): публичные страницы не выдают куку каждому.
+model\AdminSession::resume();
+if (!isset($productService)) {
+    $productService = new ProductService();
+}
+if (!isset($reviewService)) {
+    $reviewService = new ReviewService($productService);
+}
+$shopConfig = ShopConfig::get();
+// Имя товара для ссылки «Редактировать» (только у администратора); NULL, если ссылку показывать не нужно.
+$editProductName = model\AdminSession::isLoggedIn() ? (Util::queryParam("name") ?? "") : NULL;
+$pageMeta = SeoMeta::forRequest($productService, $reviewService);
+$isHomePage = strtok($_SERVER["REQUEST_URI"] ?? "/", "?") === "/";
+if (!function_exists("seoEscape")) {
+    function seoEscape($text)
+    {
+        return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
+    }
+}
+?>
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="yandex-verification" content="a49cecc8c70f7957" />
-    <?php
-    require_once __DIR__ . "/../../model/productService.php";
-    require_once __DIR__ . "/../../model/reviewService.php";
-    require_once __DIR__ . "/../../model/pageMeta.php";
-    require_once __DIR__ . "/../../model/util.php";
-
-    use model\ProductService as ProductService;
-    use model\PageMeta as PageMeta;
-    use Util as Util;
-
-    $productService = new ProductService();
-    $pageName = $_SERVER["REQUEST_URI"];
-    $pageMeta = new PageMeta('Ледобуры из титана', 'ООО "Титан-М", г. Ижевск. Официальный сайт. Ледобуры из титана Ильяса Мусеева производятся уже более 25 лет, модельный ряд составляет 15 разновидностей титановых ледобуров, доставка осуществляется по всей России и СНГ. Предприятие постоянно находится на связи с рыбаками, которые с удовольствием тестируют полученные изделия, делятся опытом эксплуатации, дают отзывы и предложения, и мы с учетом этого постоянно совершенствуем свою продукцию.');
-    if (Util::startsWith($pageName, "/product?name=")) {
-        $pageMeta = $productService->getPageMeta();
-    } else if (Util::startsWith($pageName, "/review")) {
-        $pageMeta = new PageMeta('Отзывы покупателей о титановых ледобурах Ильяса Мусеева', 'Более 70 отзывов покупателей на титановые ледобуры Ильяса Мусеева (ООО "Титан-М").');
-    } else if (Util::startsWith($pageName, "/video")) {
-        $pageMeta = new PageMeta('Видео титановых ледобуров опубликованные покупателями', 'Видео, которое сняли покупатели, пользующиеся титановыми ледобурами Ильяса Мусеева (ООО "Титан-М").');
-    }
-    ?>
-    <title>ООО "Титан-М" - <?php echo $pageMeta->title; ?></title>
-    <meta name="description" content="<?php echo $pageMeta->description; ?>">
-    <link rel="preload" as="image" href="../images/header-bur.webp" fetchpriority="high">
-    <link rel="preload" as="image" href="../images/bur-cover.jpg" fetchpriority="high">
-    <link rel="preload" as="image" href="../images/schneck-cover.jpg" fetchpriority="high">
-    <script src="/js/lqip-posters.js" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Oswald&family=Rubik+Mono+One&display=swap" rel="stylesheet" async>
-    <link rel="stylesheet" href="../static/swiper.min.css" async>
-    <link rel="stylesheet" href="../static/plyr.css" async>
-    <link rel="stylesheet" href="../static/styles.css">
-    <link rel="icon" href="../../images/favicon/favicon-32.png" sizes="32x32">
-    <link rel="icon" href="../../images/favicon/favicon-192.png" sizes="192x192">
-    <link rel="apple-touch-icon" href="../../images/favicon/favicon-180.png">
-    <meta name="msapplication-TileImage" content="../../images/favicon/favicon-270.png">
+    <title><?php echo seoEscape($pageMeta->title); ?></title>
+    <?php if (!empty($pageMeta->description)) { ?>
+    <meta name="description" content="<?php echo seoEscape($pageMeta->description); ?>">
+    <?php } ?>
+    <?php if (!empty($pageMeta->canonical)) { ?>
+    <link rel="canonical" href="<?php echo seoEscape($pageMeta->canonical); ?>">
+    <?php } ?>
+    <?php if ($pageMeta->robots !== "index, follow") { ?>
+    <meta name="robots" content="<?php echo seoEscape($pageMeta->robots); ?>">
+    <?php } ?>
+    <?php if (!empty($pageMeta->canonical)) { ?>
+    <meta property="og:type" content="<?php echo seoEscape($pageMeta->ogType); ?>">
+    <meta property="og:title" content="<?php echo seoEscape($pageMeta->title); ?>">
+    <?php if (!empty($pageMeta->description)) { ?>
+    <meta property="og:description" content="<?php echo seoEscape($pageMeta->description); ?>">
+    <?php } ?>
+    <meta property="og:url" content="<?php echo seoEscape($pageMeta->canonical); ?>">
+    <?php if (!empty($pageMeta->ogImage)) { ?>
+    <meta property="og:image" content="<?php echo seoEscape($pageMeta->ogImage); ?>">
+    <?php } ?>
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="<?php echo seoEscape($shopConfig->siteName()); ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <?php } ?>
+    <?php if ($isHomePage) { ?>
+    <link rel="preload" as="image" href="/images/header-bur.webp" fetchpriority="high">
+    <?php } ?>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Oswald&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/swiper.min.css">
+    <link rel="stylesheet" href="/static/plyr.css">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" href="/images/favicon/favicon-32.png" sizes="32x32">
+    <link rel="icon" href="/images/favicon/favicon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/images/favicon/favicon-180.png">
+    <meta name="msapplication-TileImage" content="/images/favicon/favicon-270.png">
     <script type="module" src="https://unpkg.com/ionicons@5.0.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule="" src="https://unpkg.com/ionicons@5.0.0/dist/ionicons/ionicons.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-162528404-1"></script>
 </head>
 
 <body>

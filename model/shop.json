@@ -1,0 +1,66 @@
+{
+    "baseUrl": "https://ledobur.com",
+    "brand": "Титан-М",
+    "siteName": "Ледобуры Мусеева",
+    "legalName": "ООО «Титан-М»",
+    "director": "Мусеев Ильяс Миннигалиевич",
+    "inn": null,
+    "ogrn": null,
+    "phone": "+79128571728",
+    "email": "imuseev@mail.ru",
+    "address": {
+        "street": "ул. Пушкинская, 268",
+        "city": "Ижевск",
+        "postalCode": "426008",
+        "country": "RU"
+    },
+    "leadTimeDays": {
+        "min": null,
+        "max": null
+    },
+    "shipping": {
+        "countries": [
+            "RU"
+        ],
+        "costRub": null,
+        "transitDays": {
+            "min": null,
+            "max": null
+        }
+    },
+    "pickup": {
+        "enabled": null,
+        "costRub": 0
+    },
+    "returns": {
+        "days": null,
+        "buyerPaysShipping": null
+    },
+    "metricaId": 61852231,
+    "ga4MeasurementId": null,
+    "googleProductCategory": null,
+    "timezone": "Europe/Samara",
+    "orders": {
+        "to": "imuseev@mail.ru",
+        "cc": [
+            "faithfulbug@gmail.com",
+            "n.museeva@gmail.com"
+        ]
+    },
+    "reviews": {
+        "to": "faithfulbug@gmail.com",
+        "cc": [
+            "n.museeva@gmail.com"
+        ]
+    },
+    "turnstile": {
+        "siteKey": "0x4AAAAAACngWDOjo2dOT302"
+    },
+    "features": {
+        "aggregateRating": false,
+        "pages": {
+            "dostavka-i-oplata": false,
+            "o-kompanii": false
+        }
+    }
+}

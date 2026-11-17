@@ -1,0 +1,8 @@
+[
+    { "name": "no-configs", "displayName": "A", "shortDescription": "A", "description": "A", "configs": [] },
+    { "name": "missing-fields", "configs": [ { "price": 1, "diameter": 1 } ] },
+    { "name": "bad-configs", "displayName": "B", "shortDescription": "B", "description": "B", "configs": [ { "price": "abc", "diameter": 1 }, "nope" ] },
+    "not an object",
+    { "name": "ok", "displayName": "OK", "shortDescription": "OK", "description": "OK", "category": "ice-auger", "subcategory": "head-heinola",
+      "configs": [ { "price": 100, "diameter": 90, "sku": "OK-90" }, { "diameter": 1 } ] }
+]

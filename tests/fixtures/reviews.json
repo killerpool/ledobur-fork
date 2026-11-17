@@ -1,0 +1,13 @@
+[
+    { "author": "Новый покупатель", "date": "2021-03-13T14:00:00", "text": "Самый новый отзыв", "rating": "5", "product": "sport", "id": 12 },
+    { "author": "Комментарий продавца", "date": "2021-03-13T13:54:00", "text": "Ответ на отзыв 10", "rating": "5", "product": "sport", "id": 11, "replyTo": 10 },
+    { "author": "Покупатель", "date": "2021-03-13T12:32:00", "text": "Отзыв, на который ответили", "rating": "5", "home": true, "product": "sport", "id": 10, "source": "site" },
+    { "author": "Иван", "date": "2020-01-01T10:00:00", "text": "Без товара", "rating": "4", "home": true, "id": 13 },
+    { "author": "Комментарий продавца", "date": "2020-01-02T10:00:00", "text": "Ответ без родителя", "rating": "5", "id": 14, "replyTo": 999 },
+    { "author": "Комментарий продавца", "date": "2020-01-02T10:00:00", "text": "Ответ без replyTo", "rating": "5", "id": 15 },
+    { "author": "Пётр", "date": "2019-05-05T10:00:00", "text": "Плохая оценка", "rating": "2", "product": "schnecke-mora", "id": 16 },
+    { "author": "Без текста", "date": "2019-05-05T10:00:00", "text": "   ", "rating": "5", "id": 17 },
+    { "author": "Битая дата", "date": "не дата", "text": "Дата сломана", "rating": "5", "id": 18 },
+    { "author": "Без id", "date": "2019-05-05T10:00:00", "text": "Нет id", "rating": "5" },
+    "not an object"
+]

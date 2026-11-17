@@ -1,7 +1,6 @@
 <?php
-if (session_status() == PHP_SESSION_NONE) {
-    session_start();
-}
-session_destroy();
-setcookie("PHPSESSID", "", time() - 3600);
-header('LOCATION:/');
+require_once __DIR__ . "/../model/adminSession.php";
+
+model\AdminSession::resume();
+model\AdminSession::logout();
+header('Location: /');

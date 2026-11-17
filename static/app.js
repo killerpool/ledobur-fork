@@ -1,3 +1,44 @@
+// Номер счётчика Метрики приходит с сервера (window.SHOP, см. views/footer.html).
+function metricaId() {
+    return window.SHOP && window.SHOP.metricaId;
+}
+
+// «21800» -> «21 800»; формат совпадает с серверным (Util::formatPrice).
+function formatPrice(value) {
+    return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+// Данные строки таблицы конфигураций из её data-атрибутов (экранирует сервер, здесь строки только читаются).
+function readConfigRow(row) {
+    return {
+        price: row.getAttribute("data-price") || "",
+        mode: (row.getAttribute("data-mode") || "").trim(),
+        diameter: (row.getAttribute("data-diameter") || "").trim(),
+        sku: row.getAttribute("data-sku") || "",
+        name: row.getAttribute("data-name") || ""
+    };
+}
+
+// «130 мм, правое вращение»: подпись выбранной конфигурации.
+function configLabel(config) {
+    var parts = [];
+    if (config.diameter !== "") {
+        parts.push(config.diameter + " мм");
+    }
+    if (config.mode !== "") {
+        parts.push(config.mode);
+    }
+    return parts.join(", ");
+}
+
+function reachGoal(goal, params) {
+    try {
+        ym(metricaId(), "reachGoal", goal, params);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
 function updateImgSrc() {
     var ATTRIBUTE = "img-defer";
     var imgDefer = document.getElementsByClassName(ATTRIBUTE);
@@ -72,75 +113,143 @@ function initTopButton() {
     });
 }
 
+// Адрес страницы отражает выбранную конфигурацию: ?name=...&d=...&mod=...
+function updateConfigUrl(row) {
+    var name = new URLSearchParams(window.location.search).get("name");
+    var diameter = row.getAttribute("data-d");
+    var mod = row.getAttribute("data-mod");
+    if (!name || !diameter || !window.history || !history.replaceState) {
+        return;
+    }
+    var query = "?name=" + encodeURIComponent(name) + "&d=" + encodeURIComponent(diameter);
+    if (mod && mod !== "base") {
+        query += "&mod=" + encodeURIComponent(mod);
+    }
+    history.replaceState(null, "", query);
+}
+
+// Позиция для e-commerce Метрики по выбранной строке таблицы конфигураций.
+function getSelectedProductItem(button) {
+    var row = document.querySelector("#productConfigTable tbody tr.table-active");
+    if (!row) {
+        return null;
+    }
+    var config = readConfigRow(row);
+    return {
+        id: config.sku,
+        name: config.name,
+        price: Number(config.price),
+        brand: button.getAttribute("data-brand"),
+        category: button.getAttribute("data-category"),
+        variant: configLabel(config),
+        quantity: 1
+    };
+}
+
+function initEcommerce() {
+    var orderOpenButton = document.getElementById("orderOpenButton");
+    if (!orderOpenButton) return;
+    orderOpenButton.addEventListener("click", function () {
+        var item = getSelectedProductItem(orderOpenButton);
+        if (!item) return;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ ecommerce: { currencyCode: "RUB", add: { products: [item] } } });
+        if (typeof gtag === "function") {
+            gtag("event", "begin_checkout", {
+                currency: "RUB",
+                value: item.price,
+                items: [{ item_id: item.id, item_name: item.name, price: item.price, item_brand: item.brand, item_category: item.category, item_variant: item.variant, quantity: 1 }]
+            });
+        }
+    });
+}
+
+function initContactGoals() {
+    document.addEventListener("click", function (event) {
+        var link = event.target.closest ? event.target.closest("a[href]") : null;
+        if (!link) return;
+        var href = link.getAttribute("href");
+        if (href.indexOf("tel:") === 0) {
+            reachGoal("PhoneClick");
+        } else if (href.indexOf("mailto:") === 0) {
+            reachGoal("EmailClick");
+        }
+    });
+}
+
 function initProductConfig() {
-    var productConfigRows = document.querySelectorAll("#productConfigTable tr");
+    var productConfigRows = document.querySelectorAll("#productConfigTable tbody tr");
     var productPriceLabel = document.getElementById("productPriceLabel");
     var productConfigDropdown = document.getElementById("productConfigDropdown");
-    var modalOrderComment = document.getElementById("modalOrderComment");
     var modalOrderProduct = document.getElementById("modalOrderProduct");
     var modalOrderPrice = document.getElementById("modalOrderPrice");
     var modalOrderConfigCode = document.getElementById("modalOrderConfigCode");
     var modalOrderConfigMode = document.getElementById("modalOrderConfigMode");
     var modalOrderConfigPrice = document.getElementById("modalOrderConfigPrice");
+    var modalOrderTitle = document.getElementById("modalOrderTitle");
     var productTitleDiameter = document.getElementById("productTitleDiameter");
 
     for (var i = 0; i < productConfigRows.length; i++) {
         productConfigRows[i].addEventListener("click", function () {
-            var dataValue = this.getAttribute("data-value");
-            var parts = dataValue.split("&");
-            productPriceLabel.innerHTML = parts[0] + " руб.";
-            modalOrderPrice.value = parts[0];
-            var displayValue = [];
-            if (parts[2].trim() != "") {
-                displayValue.push(parts[2].trim() + " мм");
+            var config = readConfigRow(this);
+            var priceLabel = formatPrice(config.price) + " ₽";
+            productPriceLabel.textContent = priceLabel;
+            modalOrderPrice.value = config.price;
+            var modalOrderSku = document.getElementById("modalOrderSku");
+            if (modalOrderSku) {
+                modalOrderSku.value = config.sku;
             }
-            if (parts[1].trim() != "") {
-                displayValue.push(parts[1].trim());
+            for (var r = 0; r < productConfigRows.length; r++) {
+                productConfigRows[r].classList.remove("table-active");
             }
-            var displayValueString = displayValue.join(", ");
-            productConfigDropdown.innerHTML = displayValue.join(", ");
-            // if (modalOrderComment) {
-            //     modalOrderComment.setAttribute("data-value", displayValueString);
-            //     modalOrderComment.value = displayValueString;
-            // }
-            var shortDescription = "на " + parts[2].trim() + " мм";
+            this.classList.add("table-active");
+            updateConfigUrl(this);
+            productConfigDropdown.textContent = configLabel(config);
+            var shortDescription = "на " + config.diameter + " мм";
             if (productTitleDiameter) {
-                productTitleDiameter.innerHTML = shortDescription;
+                productTitleDiameter.textContent = shortDescription;
             }
             var orderKind = modalOrderProduct.getAttribute("data-order-kind");
-            var configMode = parts[1].trim();
             if (orderKind) {
                 // Шнеки: в заказе только выбранная головка/модификация, без общего названия товара.
-                var orderHead = modalOrderProduct.getAttribute("data-order-head");
-                var orderTail = "";
-                if (orderKind === "auger-head") {
-                    orderTail = " под головку " + configMode;
-                } else {
-                    if (orderHead) {
-                        orderTail = " под головку " + orderHead;
-                    }
-                    if (configMode) {
-                        orderTail += ", " + configMode.charAt(0).toLowerCase() + configMode.slice(1);
-                    }
+                modalOrderProduct.value = orderProductForAuger(orderKind, modalOrderProduct.getAttribute("data-order-head"), config);
+                // В окне заказа шнек показываем одной строкой, как в заказе.
+                if (modalOrderTitle) {
+                    modalOrderTitle.textContent = modalOrderProduct.value;
                 }
-                configMode = orderTail.replace(/^,?\s*/, "");
-                modalOrderProduct.value = "Шнек титановый " + shortDescription + orderTail;
             } else {
                 modalOrderProduct.value = "Ледобур титановый " + shortDescription + " - " + modalOrderProduct.getAttribute("data-displayname");
             }
             if (modalOrderConfigCode) {
-                modalOrderConfigCode.innerHTML = shortDescription;
+                modalOrderConfigCode.textContent = shortDescription;
             }
             if (modalOrderConfigMode) {
-                modalOrderConfigMode.innerHTML = configMode;
+                // Запятая принадлежит подписи режима: без режима её нет.
+                modalOrderConfigMode.textContent = config.mode === "" ? "" : ", " + config.mode;
             }
             if (modalOrderConfigPrice) {
-                modalOrderConfigPrice.innerHTML = parts[0] + " руб.";
+                modalOrderConfigPrice.textContent = priceLabel;
             }
             productConfigDropdown.click();
         });
 
     }
+}
+
+// Строка заказа на шнек; должна совпадать с views/buttonOrder.php.
+function orderProductForAuger(orderKind, orderHead, config) {
+    var tail = "";
+    if (orderKind === "auger-head") {
+        tail = " под головку " + config.mode;
+    } else {
+        if (orderHead) {
+            tail = " под головку " + orderHead;
+        }
+        if (config.mode) {
+            tail += ", " + config.mode.charAt(0).toLowerCase() + config.mode.slice(1);
+        }
+    }
+    return "Шнек титановый на " + config.diameter + " мм" + tail;
 }
 
 function initOrderSubmit() {
@@ -159,7 +268,7 @@ function initOrderSubmit() {
             modalOrderName.value = "";
             modalOrderPhone.value = "";
             $(modalOrderAmount).val(1);
-            modalOrderComment.value = modalOrderComment.getAttribute("data-value");
+            modalOrderComment.value = "";
         });
     }
     if (modalOrderSubmit) {
@@ -174,14 +283,10 @@ function initOrderSubmit() {
                 } else {
                     modalOrderName.classList.remove("is-invalid");
                     modalOrderComment.classList.remove("is-invalid");
-                    try {
-                        ym(61852231, "reachGoal", "OrderSubmit", {
-                            order_price: modalOrderPrice.value,
-                            currency: "RUB"
-                        });
-                    } catch (error) {
-                        console.error(error);
-                    }
+                    reachGoal("OrderSubmit", {
+                        order_price: modalOrderPrice.value,
+                        currency: "RUB"
+                    });
                     modalOrderForm.classList.add("was-validated");
                     modalOrderForm.submit();
                 }
@@ -216,10 +321,12 @@ function initReviewSubmit() {
     });
 }
 
+// Ссылка в тексте: протокол, «www.» или адрес сайта в известной зоне. E-mail и десятичные дроби не считаются.
+// Правило совпадает с Util::containsLink() в model/util.php (общие примеры: tests/fixtures/links.json).
+var LINK_PATTERN = /https?:\/\/|(?:^|[^\p{L}\p{N}_@.-])(?:www\.|[\p{L}\p{N}-]+\.(?:ru|com|net|org|рф|su|info|biz|xyz)(?![\p{L}\p{N}_@-]))/iu;
+
 function hasUrl(text) {
-    var regexpProtocol = /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi;
-    var regexpNoProtocol = /[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/gi;
-    return text.match(regexpProtocol) || text.match(regexpNoProtocol);
+    return LINK_PATTERN.test(text);
 }
 
 window.addEventListener("load", function (event) {
@@ -229,6 +336,8 @@ window.addEventListener("load", function (event) {
     initReviewCarousel();
     initTopButton();
     initProductConfig();
+    initEcommerce();
+    initContactGoals();
     initOrderSubmit();
     initReviewSubmit();
 });
@@ -254,3 +363,13 @@ document.addEventListener('DOMContentLoaded', () => {
     v.addEventListener('loadeddata', () => v.classList.remove('video-blur'), { once: true });
   });
 });
+
+// Для тестов под Node (tests/js); в браузере module не определён.
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+        formatPrice: formatPrice, hasUrl: hasUrl, readConfigRow: readConfigRow, configLabel: configLabel, orderProductForAuger: orderProductForAuger,
+        getSelectedProductItem: getSelectedProductItem, metricaId: metricaId, reachGoal: reachGoal, updateConfigUrl: updateConfigUrl,
+        initProductConfig: initProductConfig, initOrderSubmit: initOrderSubmit, initReviewSubmit: initReviewSubmit,
+        initEcommerce: initEcommerce, initContactGoals: initContactGoals
+    };
+}

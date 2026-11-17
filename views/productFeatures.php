@@ -17,7 +17,7 @@
         <div class="swiper-button-prev product-button-prev"></div>
     </div>
     <!-- desktop -->
-    <div class="justify-content-around d-none d-md-flex flex-wrap">
+    <div class="justify-content-center d-none d-md-flex flex-wrap">
         <?php include_once "productOfferDesktopView.php" ?>
     </div>
 </div>

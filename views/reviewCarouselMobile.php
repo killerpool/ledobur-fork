@@ -3,10 +3,10 @@ include_once __DIR__ . "/../model/reviewService.php";
 
 use model\ReviewService as ReviewService;
 
-$reviewService = new ReviewService();
+$reviewService = $reviewService ?? new ReviewService();
 
 $reviews = $reviewService->getReviews(4, true);
-for ($i = 0; $i < 3; $i++) {
+for ($i = 0; $i < min(3, count($reviews)); $i++) {
 ?>
     <div class="card border-0 my-3 bg-light">
         <a href="/review#review-<?php echo $reviews[$i]->id; ?>" class="nounderline text-dark">

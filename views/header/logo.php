@@ -9,7 +9,7 @@ $logoClass = $request_uri[0] == '/' ? 'bg-white' : 'bg-light';
                 <svg height="10" width="10" class="align-self-center m-2">
                     <circle cx="4" cy="4" r="3" stroke="#fd7e14" fill="#fd7e14" />
                 </svg>
-                <span>Более 15 моделей титановых ледобуров</span>
+                <span><?php echo Util::declOfNum($productService->countAugerProducts(), array("%d модель", "%d модели", "%d моделей")); ?> титановых ледобуров и шнеков</span>
             </div>
             <div class="my-3 d-flex">
                 <svg height="10" width="10" class="align-self-center m-2">

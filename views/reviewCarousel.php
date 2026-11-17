@@ -3,7 +3,7 @@ include_once __DIR__ . "/../model/reviewService.php";
 
 use model\ReviewService as ReviewService;
 
-$reviewService = new ReviewService();
+$reviewService = $reviewService ?? new ReviewService();
 ?>
 <div class="swiper-wrapper">
     <?php
