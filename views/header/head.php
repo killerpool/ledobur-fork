@@ -61,15 +61,17 @@ if (!function_exists("seoEscape")) {
     <meta property="og:site_name" content="<?php echo seoEscape($shopConfig->siteName()); ?>">
     <meta name="twitter:card" content="summary_large_image">
     <?php } ?>
-    <?php if ($isHomePage) { ?>
-    <link rel="preload" as="image" href="/images/header-bur.webp" fetchpriority="high">
+    <?php if ($isHomePage) { /* Большой баннер виден только с 768px (d-md-flex), телефону он не нужен. */ ?>
+    <link rel="preload" as="image" href="/images/header-bur.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
+    <!-- На телефоне первым видно видео «Оцените наше качество»: его постер нужен сразу. -->
+    <link rel="preload" as="image" href="/images/bur-cover.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
     <?php } ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Oswald&family=Rubik+Mono+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/swiper.min.css">
     <link rel="stylesheet" href="/static/plyr.css">
-    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="stylesheet" href="/static/styles.css?v=20261129c">
     <link rel="icon" href="/images/favicon/favicon-32.png" sizes="32x32">
     <link rel="icon" href="/images/favicon/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/images/favicon/favicon-180.png">

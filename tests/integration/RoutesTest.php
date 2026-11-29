@@ -132,8 +132,8 @@ class RoutesTest extends TestCase
             $body = self::$site->get($path)[2];
             $this->assertNotContains('"../', $body, $path);
             $this->assertNotContains("'../", $body, $path);
-            $this->assertContains('href="/static/styles.css"', $body, $path);
-            $this->assertContains('src="/static/app.js"', $body, $path);
+            $this->assertContains('href="/static/styles.css', $body, $path);
+            $this->assertContains('src="/static/app.js', $body, $path);
         }
     }
 

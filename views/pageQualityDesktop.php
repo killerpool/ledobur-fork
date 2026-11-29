@@ -1,15 +1,17 @@
 <div class="card product m-2">
     <a href="product?name=sport" class="mx-auto video-card-blur">
         <video
-            autoplay
+            data-autoplay
+            preload="none"
             muted
             loop
             playsinline
-            poster="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAUARQAAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASAAoDASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAAD/8QAGhAAAwADAQAAAAAAAAAAAAAAAAECAxETEv/EABcBAAMBAAAAAAAAAAAAAAAAAAIDBAX/xAAaEQACAgMAAAAAAAAAAAAAAAAAAgExAxIh/9oADAMBAAIRAxEAPwA8xqhHJB1kXpG3ZG01k2aJ24Bk0IgGsY9n/9k="
-            data-poster-full="images/bur-cover.jpg"
-            class="styled-video video-blur">
-            <source src="images/bur.webm" type="video/webm">
-            <source src="images/bur-sm.mp4" type="video/mp4">
+            poster="/images/bur-cover.webp"
+            width="540"
+            height="960"
+            class="styled-video">
+            <source src="/images/bur.webm" type="video/webm">
+            <source src="/images/bur-sm.mp4" type="video/mp4">
         </video>
     </a>
     <div class="card-body text-center">
@@ -25,15 +27,17 @@
 <div class="card product m-2">
     <a href="product?name=schnecke" class="mx-auto video-card-blur">
         <video
-            autoplay
+            data-autoplay
+            preload="none"
             muted
             loop
             playsinline
-            poster="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAUARQAAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAASAAoDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEAQL/xAAaEAADAQEBAQAAAAAAAAAAAAAAAQIUBDNR/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGREAAgMBAAAAAAAAAAAAAAAAAAECAxEh/9oADAMBAAIRAxEAPwCd88zUr6d5UI0Oqlj9JubItSsj0k5vM0ADCP/Z"
-            data-poster-full="images/schneck-cover.jpg"
-            class="styled-video video-blur">
-            <source src="images/schneck.webm" type="video/webm">
-            <source src="images/schneck-sm.mp4" type="video/mp4">
+            poster="/images/schneck-cover.webp"
+            width="540"
+            height="960"
+            class="styled-video">
+            <source src="/images/schneck.webm" type="video/webm">
+            <source src="/images/schneck-sm.mp4" type="video/mp4">
         </video>
     </a>
     <div class="card-body text-center">

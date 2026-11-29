@@ -20,7 +20,10 @@ SetEnvIf X-Forwarded-Proto https SERVER_PORT=443
 SetEnvIf X-Forwarded-Proto https HTTPS=on
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+# На ledobur.com HTTPS снимает nginx перед Apache и передаёт заголовок «HTTPS: on» (проверено на живом сайте),
+# поэтому смотрим и на него: без этого условия редирект на https зациклился бы.
 RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:HTTPS} !=on [NC]
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L]
 
@@ -60,3 +63,20 @@ AddType application/dash+xml .mpd
 # For subtitles support
 AddType text/vtt .vtt
 AddType text/srt .srt
+
+# Кэш в браузере. CSS и app.js подключаются с ?v=… (новая версия — новый адрес), поэтому год;
+# картинки и видео меняются редко, но адрес у них постоянный — неделя.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType image/webp "access plus 7 days"
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 7 days"
+    ExpiresByType image/x-icon "access plus 7 days"
+    ExpiresByType image/vnd.microsoft.icon "access plus 7 days"
+    ExpiresByType video/mp4 "access plus 7 days"
+    ExpiresByType video/webm "access plus 7 days"
+</IfModule>

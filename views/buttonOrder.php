@@ -79,15 +79,15 @@ if ($orderKind !== "") {
                         <h3><label class="font-weight-bold badge pl-0" style="background:transparent;color:inherit" id="modalOrderConfigPrice"><?php echo $orderConfig->getPriceLabel(); ?></label></h3>
                     </div>
                     <div class="form-group">
-                        <label for="modalOrderName">Фaмилия Имя Отчество</label>
-                        <input type="text" class="form-control" name="modalOrderName" id="modalOrderName" value="<?php echo htmlspecialchars($orderValues["modalOrderName"], ENT_QUOTES, 'UTF-8'); ?>">
+                        <label for="modalOrderName">Фамилия Имя Отчество</label>
+                        <input type="text" class="form-control" name="modalOrderName" id="modalOrderName" autocomplete="name" value="<?php echo htmlspecialchars($orderValues["modalOrderName"], ENT_QUOTES, 'UTF-8'); ?>">
                         <div class="invalid-feedback">
-                            Фaмилия Имя Отчество не должно содержать ссылок
+                            Фамилия Имя Отчество не должно содержать ссылок
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="modalOrderEmail">Адрес электронной почты (E-mail)</label>
-                        <input type="email" class="form-control" name="modalOrderEmail" id="modalOrderEmail" aria-describedby="emailHelp" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$" value="<?php echo htmlspecialchars($orderValues["modalOrderEmail"], ENT_QUOTES, 'UTF-8'); ?>" required>
+                        <input type="email" class="form-control" name="modalOrderEmail" id="modalOrderEmail" aria-describedby="emailHelp" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="<?php echo htmlspecialchars($orderValues["modalOrderEmail"], ENT_QUOTES, 'UTF-8'); ?>" required>
                         <small id="emailHelp" class="form-text text-muted">С вами свяжутся для уточнения заказа и оплаты</small>
                         <div class="invalid-feedback">
                             Пожалуйста, укажите корректный E-mail
@@ -96,7 +96,10 @@ if ($orderKind !== "") {
                     <div class="form-row">
                         <div class="form-group col-8">
                             <label for="modalOrderPhone">Телефон</label>
-                            <input type="tel" class="form-control" name="modalOrderPhone" id="modalOrderPhone" value="<?php echo htmlspecialchars($orderValues["modalOrderPhone"], ENT_QUOTES, 'UTF-8'); ?>">
+                            <input type="tel" class="form-control" name="modalOrderPhone" id="modalOrderPhone" autocomplete="tel" inputmode="tel" value="<?php echo htmlspecialchars($orderValues["modalOrderPhone"], ENT_QUOTES, 'UTF-8'); ?>">
+                            <div class="invalid-feedback">
+                                Телефон не должен содержать ссылок
+                            </div>
                         </div>
                         <div class="form-group col-4">
                             <label for="modalOrderAmount">Количество</label>

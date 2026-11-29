@@ -8791,14 +8791,19 @@ h1.h3 {
 .product__image {
   width: 250px;
   height: auto;
+  /* Фото товаров 4:5 (600×750); в карточках с заданной высотой (.product-sm) не растягиваем, а вписываем. */
+  object-fit: contain;
 }
 picture {
   display: contents;
 }
-.product-sm {
-  /* Карточки «Другие ледобуры» одной ширины: три в ряд на планшете, пять на широком экране. */
-  flex: 0 0 calc(33.333% - 1rem);
-  width: auto;
+/* Карточки «Другие ледобуры» одной ширины: три в ряд на планшете, пять на широком экране.
+   Только с 768px: на телефоне эти карточки — слайды Swiper, и flex-basis 33% сжимал три слайда в один экран. */
+@media (min-width: 768px) {
+  .product-sm {
+    flex: 0 0 calc(33.333% - 1rem);
+    width: auto;
+  }
 }
 @media (min-width: 992px) {
   .product-sm {
@@ -8969,16 +8974,11 @@ video {
   background-color: #6f42c1;
   border-color: #6f42c1;
 }
-video {
-  pointer-events: none; /* Видео перестает реагировать на мышь, клики и наведение */
-  user-select: none; /* Нельзя выделить видео как объект */
-}
-/* Blurred poster placeholder for videos */
-.video-blur {
-  filter: blur(14px);
-  transform: scale(1.02);
-  transition: filter 200ms ease-out, transform 200ms ease-out;
-  will-change: filter, transform;
+/* Фоновые ролики карточек не перехватывают нажатия: тап уходит в ссылку вокруг ролика.
+   Только для .styled-video: у обычного видео с controls (главная) элементы управления должны работать. */
+.styled-video {
+  pointer-events: none;
+  user-select: none;
 }
 /* Anchor with blurred background LQIP */
 .video-card-blur {
@@ -9021,4 +9021,26 @@ a:hover {
 .swiper-button-next:hover,
 .swiper-button-prev:hover {
   color: #373065;
+}
+/* Подпись под логотипом на телефоне: «Изготовим ваши изделия…» и «Подробнее здесь». */
+.hero-note {
+  font-size: 1.25rem;
+}
+/* Длинные ссылки и слова в отзывах переносятся, а не растягивают страницу на узком экране. */
+.media-body {
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+/* Адаптивное окно YouTube на странице «Видео»: одно на все ширины экрана. */
+.video-frame {
+  width: 100%;
+  max-width: 500px;
+}
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }

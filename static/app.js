@@ -60,15 +60,15 @@ function updateImgSrc() {
     }
 }
 
+// preloadImages выключен: Swiper иначе сам скачивает src каждой картинки (PNG), минуя <picture> с WebP
+// и loading="lazy", и на телефоне карусели тянут лишние ~1 МБ.
 function initProductPageCarousel() {
     new Swiper(".product-container", {
+        preloadImages: false,
+        updateOnImagesReady: false,
         navigation: {
             nextEl: ".product-button-next",
             prevEl: ".product-button-prev",
-        },
-        pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
         },
         loop: true
     });
@@ -76,6 +76,8 @@ function initProductPageCarousel() {
 
 function initReviewCarousel() {
     new Swiper(".review-container", {
+        preloadImages: false,
+        updateOnImagesReady: false,
         slidesPerView: 2,
         spaceBetween: 30,
         slidesPerGroup: 2,
@@ -107,11 +109,12 @@ function initTopButton() {
             document.documentElement.scrollTop = 0;
         });
     }
+    if (!buttons.length) return;
     window.addEventListener("scroll", function () {
         for (var i = 0; i < buttons.length; i++) {
             buttons[i].style.opacity = document.body.scrollTop > 250 || document.documentElement.scrollTop > 250 ? 1 : 0
         }
-    });
+    }, { passive: true });
 }
 
 // Адрес страницы отражает выбранную конфигурацию: ?name=...&d=...&mod=...
@@ -274,6 +277,10 @@ function initOrderSubmit() {
     }
     if (modalOrderSubmit) {
         modalOrderSubmit.addEventListener("click", function () {
+            // Пометки с прошлой попытки снимаем: исправленное поле не должно оставаться красным.
+            modalOrderName.classList.remove("is-invalid");
+            modalOrderComment.classList.remove("is-invalid");
+            modalOrderPhone.classList.remove("is-invalid");
             if (modalOrderForm.checkValidity() === true) {
                 if (hasUrl(modalOrderComment.value)) {
                     modalOrderComment.classList.add("is-invalid");
@@ -282,14 +289,20 @@ function initOrderSubmit() {
                 } else if (hasUrl(modalOrderPhone.value)) {
                     modalOrderPhone.classList.add("is-invalid");
                 } else {
-                    modalOrderName.classList.remove("is-invalid");
-                    modalOrderComment.classList.remove("is-invalid");
                     reachGoal("OrderSubmit", {
                         order_price: modalOrderPrice.value,
                         currency: "RUB"
                     });
                     modalOrderForm.classList.add("was-validated");
                     modalOrderForm.submit();
+                }
+            } else {
+                // Без этого кнопка молча не срабатывала: показываем «Пожалуйста, укажите корректный E-mail»
+                // и ставим курсор в первое ошибочное поле (на телефоне оно может быть за краем окна).
+                modalOrderForm.classList.add("was-validated");
+                var firstInvalid = modalOrderForm.querySelector ? modalOrderForm.querySelector(":invalid") : null;
+                if (firstInvalid && firstInvalid.focus) {
+                    firstInvalid.focus();
                 }
             }
         });
@@ -330,11 +343,17 @@ function hasUrl(text) {
     return LINK_PATTERN.test(text);
 }
 
-window.addEventListener("load", function (event) {
+// Карусели создаём сразу после разбора страницы (скрипты с defer уже выполнены), а не после загрузки
+// всех картинок: на медленном мобильном интернете иначе слайды долго стоят неразмеченными.
+document.addEventListener("DOMContentLoaded", function () {
     initProductPageCarousel();
+    initReviewCarousel();
+    initAutoplayVideos();
+});
+
+window.addEventListener("load", function (event) {
     updateImgSrc();
     initPlayer();
-    initReviewCarousel();
     initTopButton();
     initProductConfig();
     initEcommerce();
@@ -343,27 +362,66 @@ window.addEventListener("load", function (event) {
     initReviewSubmit();
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  const vids = document.querySelectorAll('video[data-poster-full]');
-  vids.forEach(v => {
-    const full = v.dataset.posterFull;
-    if (!full) return;
+// Фоновые ролики карточек (data-autoplay, preload="none") играют, только пока видны на экране (с запасом 300px
+// по вертикали, чтобы загрузка началась чуть раньше, чем карточка доедет до экрана). Скрытые копии (десктопная сетка
+// на телефоне, мобильная карусель на компьютере) и слайды карусели за краем экрана ничего не скачивают, кроме
+// следующего слайда: его ролик подгружается заранее, и после свайпа играет сразу.
+// Вызывается после создания каруселей, чтобы клоны слайдов (loop) тоже играли.
+var autoplayObserver = null;
 
-    const img = new Image();
-    img.src = full;
-    img.decode?.().then(() => {
-      if (v.paused || v.readyState < 2) v.poster = full;
-      v.classList.remove('video-blur');
-    }).catch(() => {
-      img.onload = () => {
-        if (v.paused || v.readyState < 2) v.poster = full;
-        v.classList.remove('video-blur');
-      };
-    });
+function playMuted(video) {
+    video.muted = true;
+    var playing = video.play();
+    if (playing && playing.catch) {
+        playing.catch(function () {});
+    }
+}
 
-    v.addEventListener('loadeddata', () => v.classList.remove('video-blur'), { once: true });
-  });
-});
+// Ролик следующего слайда карусели начинает загружаться, пока смотрят текущий.
+function preloadNextSlideVideo(video) {
+    var slide = video.closest ? video.closest(".swiper-slide") : null;
+    var next = slide ? slide.nextElementSibling : null;
+    var nextVideo = next ? next.querySelector("video[data-autoplay]") : null;
+    if (nextVideo && nextVideo.getAttribute("preload") === "none") {
+        nextVideo.setAttribute("preload", "auto");
+        if (nextVideo.readyState === 0) {
+            nextVideo.load();
+        }
+    }
+}
+
+function initAutoplayVideos() {
+    var videos = document.querySelectorAll("video[data-autoplay]");
+    var connection = navigator.connection;
+    if (connection && connection.saveData) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) {
+        for (var k = 0; k < videos.length; k++) {
+            if (videos[k].offsetParent) playMuted(videos[k]);
+        }
+        return;
+    }
+    if (!autoplayObserver) {
+        autoplayObserver = new IntersectionObserver(function (entries) {
+            for (var e = 0; e < entries.length; e++) {
+                var video = entries[e].target;
+                if (entries[e].isIntersecting) {
+                    playMuted(video);
+                    preloadNextSlideVideo(video);
+                } else if (!video.paused) {
+                    video.pause();
+                }
+            }
+        }, { rootMargin: "300px 0px" });
+    }
+    for (var i = 0; i < videos.length; i++) {
+        // Метка — свойство, а не атрибут: клоны слайдов (cloneNode) должны наблюдаться заново.
+        if (!videos[i].autoplayObserved) {
+            videos[i].autoplayObserved = true;
+            autoplayObserver.observe(videos[i]);
+        }
+    }
+}
 
 // Для тестов под Node (tests/js); в браузере module не определён.
 if (typeof module !== "undefined" && module.exports) {

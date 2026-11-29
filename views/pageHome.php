@@ -23,7 +23,7 @@ include_once "header.php";
     <article class="container mt-5 pt-3">
         <h2 class="text-center mb-4"><a href="/video" class="nounderline text-dark">Оцените ледобур в деле</a></h2>
         <figure class="figure w-100">
-            <video id="video" class="w-100" style="aspect-ratio:16/9;background:#000" controls playsinline preload="metadata" poster="/images/video-01-cover.jpg">
+            <video id="video" class="w-100" style="aspect-ratio:16/9;background:#000" controls playsinline preload="metadata" poster="/images/video-01-cover.webp">
                 <source src="/images/video-01.mp4" type="video/mp4">
                 <p>Ваш браузер не поддерживает воспроизведение видео. <a href="/images/video-01.mp4">Скачать видео</a>.</p>
             </video>
