@@ -2,6 +2,8 @@
 
 namespace model;
 
+require_once __DIR__ . "/reviewService.php";
+
 class Review
 {
 
@@ -33,15 +35,15 @@ class Review
 	{
 		$ratingElement = "";
 		for ($i = 0; $i < $this->rating; $i++) {
-			$ratingElement .= '<ion-icon name="star"></ion-icon>';
+			$ratingElement .= ReviewService::star("star");
 		}
 		for ($i = 0; $i < 5 - $this->rating; $i++) {
-			$ratingElement .= '<ion-icon name="star-outline"></ion-icon>';
+			$ratingElement .= ReviewService::star("star-outline");
 		}
 		$ratingStrings = array(5 => "Отлично", 4 => "Хорошо", 3 => "Удовлетворительно", 2 => "Плохо", 1 => "Очень плохо");
 		$ratingString = $ratingStrings[$this->rating] ?? "";
 		if ($hasString && $ratingString !== "") {
-			$ratingElement .= '<span class="mx-1 text-dark"><small>' . $ratingString . '</small></span>';
+			$ratingElement .= '<span class="stars__label">' . $ratingString . '</span>';
 		}
 		return $ratingElement;
 	}

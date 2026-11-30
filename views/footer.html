@@ -2,23 +2,49 @@
 <?php
 require_once __DIR__ . "/../model/shopConfig.php";
 require_once __DIR__ . "/../model/structuredData.php";
+require_once __DIR__ . "/../model/ui.php";
 $footerShop = model\ShopConfig::get();
-$footerLinks = array("/product" => "Каталог", "/review" => "Отзывы", "/video" => "Видео");
-$footerPages = array(
-	"dostavka-i-oplata" => "Доставка и оплата",
-	"o-kompanii" => "О компании"
-);
-foreach ($footerPages as $footerSlug => $footerTitle) {
-	if ($footerShop->pageEnabled($footerSlug)) {
-		$footerLinks["/" . $footerSlug . "/"] = $footerTitle;
-	}
-}
+$footerLinks = ui_nav_links();
+$footerAddress = $footerShop->address();
 ?>
-<nav class="container my-4 text-center" aria-label="Разделы сайта">
-	<?php foreach ($footerLinks as $footerHref => $footerLabel) { ?>
-		<a href="<?php echo $footerHref; ?>" class="mx-3 text-dark"><?php echo $footerLabel; ?></a>
-	<?php } ?>
-</nav>
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__grid">
+			<div class="site-footer__brand">
+				<a class="logo logo--light" href="/"><span class="logo__mark"><?php echo ui_e($footerShop->brand()); ?></span></a>
+				<p>Титановые ледобуры, шнеки и садовый инструмент от производителя. Доставка по всей России и СНГ.</p>
+				<p class="site-footer__muted">Купить титановый ледобур можно, оформив заказ на сайте, по телефону или электронной почте.</p>
+			</div>
+			<nav class="site-footer__col" aria-label="Разделы сайта">
+				<h2 class="site-footer__title">Покупателям</h2>
+				<ul>
+					<?php foreach ($footerLinks as $footerHref => $footerLabel) { ?>
+						<li><a href="<?php echo $footerHref; ?>"><?php echo $footerLabel; ?></a></li>
+					<?php } ?>
+				</ul>
+			</nav>
+			<div class="site-footer__col">
+				<h2 class="site-footer__title">Контакты</h2>
+				<ul class="site-footer__contacts">
+					<li><?php echo ui_icon("phone"); ?><a href="tel:<?php echo ui_e($footerShop->phone()); ?>"><?php echo ui_e(ui_phone($footerShop->phone())); ?></a></li>
+					<li><?php echo ui_icon("mail"); ?><a href="mailto:<?php echo ui_e($footerShop->email()); ?>"><?php echo ui_e($footerShop->email()); ?></a></li>
+					<li><?php echo ui_icon("map-pin"); ?><span><?php echo ui_e($footerAddress["postalCode"] . ", " . $footerAddress["city"] . ", " . $footerAddress["street"]); ?></span></li>
+				</ul>
+			</div>
+			<div class="site-footer__col">
+				<h2 class="site-footer__title"><?php echo ui_e($footerShop->legalName()); ?></h2>
+				<?php if (!Util::strictEmpty($footerShop->director())) { ?>
+				<p class="site-footer__muted">Генеральный директор:<br><span class="text-white"><?php echo ui_e($footerShop->director()); ?></span></p>
+				<?php } ?>
+			</div>
+		</div>
+		<div class="site-footer__bottom">
+			<span>&copy; <?php echo date("Y"); ?> <?php echo ui_e($footerShop->legalName()); ?></span>
+			<span>Изготовление под заказ</span>
+		</div>
+	</div>
+</footer>
+<button type="button" class="button-scroll-top d-none d-md-flex" aria-label="Наверх"><?php echo ui_icon("arrow-up"); ?></button>
 <?php
 // Разметка только на индексируемых страницах (у них задан canonical).
 if (isset($pageMeta) && !empty($pageMeta->canonical)) {
@@ -41,7 +67,6 @@ if (isset($pageMeta) && !empty($pageMeta->canonical)) {
 	integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"
 	defer></script>
 <script src="/static/app.js?v=20261129c" defer></script>
-<script src="/static/swiper.min.js" defer></script>
 <script src="/static/plyr.min.js" defer></script>
 <script src="/static/bootstrap-input-spinner.js"></script>
 <?php

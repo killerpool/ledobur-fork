@@ -32,6 +32,16 @@ class StructuredData
 				"addressCountry" => $address["country"] ?? NULL
 			)
 		);
+		// Для поисковиков и ИИ-ассистентов: кто это, что производит, где работает, как связаться.
+		$org["description"] = "Производитель титановых ледобуров, шнеков и садового инструмента из титана; основан в середине 90-х годов в Ижевске.";
+		$org["knowsAbout"] = array("титановые ледобуры", "шнеки для ледобуров", "зимняя рыбалка", "изделия из титана");
+		$org["contactPoint"] = array("@type" => "ContactPoint", "contactType" => "sales", "telephone" => $shop->phone(), "email" => $shop->email(), "availableLanguage" => "ru");
+		if (count($shop->shippingCountries()) > 0) {
+			$org["areaServed"] = array_map(function ($country) { return array("@type" => "Country", "name" => $country); }, $shop->shippingCountries());
+		}
+		if (!Util::strictEmpty($shop->director())) {
+			$org["founder"] = array("@type" => "Person", "name" => $shop->director(), "jobTitle" => "Генеральный директор");
+		}
 		if (!Util::strictEmpty($shop->inn())) {
 			$org["taxID"] = $shop->inn();
 		}
@@ -39,6 +49,36 @@ class StructuredData
 			$org["hasMerchantReturnPolicy"] = array("@id" => $shop->url("/#returns"));
 		}
 		return $org;
+	}
+
+	public static function website()
+	{
+		$shop = ShopConfig::get();
+		return array(
+			"@type" => "WebSite",
+			"@id" => $shop->url("/#website"),
+			"url" => $shop->url("/"),
+			"name" => $shop->siteName(),
+			"inLanguage" => "ru",
+			"publisher" => array("@id" => $shop->url("/#org"))
+		);
+	}
+
+	// Видео на странице: $video = name, description, thumbnail, content (пути от корня), duration (ISO 8601), uploadDate.
+	public static function video(array $video)
+	{
+		$shop = ShopConfig::get();
+		return array(
+			"@type" => "VideoObject",
+			"name" => $video["name"],
+			"description" => $video["description"],
+			"thumbnailUrl" => $shop->url($video["thumbnail"]),
+			"contentUrl" => $shop->url($video["content"]),
+			"duration" => $video["duration"],
+			"uploadDate" => $video["uploadDate"],
+			"inLanguage" => "ru",
+			"publisher" => array("@id" => $shop->url("/#org"))
+		);
 	}
 
 	// NULL, пока владелец не передал условия возврата.
@@ -79,6 +119,9 @@ class StructuredData
 		$shop = ShopConfig::get();
 		$canonical = $shop->url($product->getUrlPath());
 		$image = $shop->url($product->getImagePath());
+		if (is_file(__DIR__ . "/../images/product-" . $product->name . "@2x.webp")) {
+			$image = array($shop->url("/images/product-" . $product->name . "@2x.webp"), $image);
+		}
 		$group = array(
 			"@type" => "ProductGroup",
 			"@id" => $canonical . "#group",

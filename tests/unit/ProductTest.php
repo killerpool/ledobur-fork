@@ -142,7 +142,7 @@ class ProductTest extends TestCase
     {
         $real = new ProductService();
         $html = $real->getProduct("sport")->getPictureHtml();
-        $this->assertContains('<source srcset="/images/product-sport.webp" type="image/webp">', $html);
+        $this->assertContains('<source srcset="/images/product-sport.webp 600w, /images/product-sport@2x.webp 1200w" sizes="', $html);
         $this->assertTrue($real->getProduct("sport")->hasLarge());
         $this->assertFalse($real->getProduct("standard")->hasLarge());
     }

@@ -1,84 +1,136 @@
 <?php
 include_once "header.php";
+require_once __DIR__ . "/../model/structuredData.php";
+// Разметка для поисковиков и ИИ-ассистентов: сайт и видео (FAQ добавляет views/faq.php).
+$structuredDataNodes = array(
+    model\StructuredData::website(),
+    model\StructuredData::video(array(
+        "name" => "Титановый ледобур Мусеева в работе на льду",
+        "description" => "Обзор титанового ледобура Ильяса Мусеева на рыбалке от канала «Рыбалка с Олегом».",
+        "thumbnail" => "/images/video-01-cover.jpg",
+        "content" => "/images/video-01.mp4",
+        "duration" => "PT7M43S",
+        "uploadDate" => "2026-11-17"
+    ))
+);
 ?>
-    <div class="container">
-        <h1 class="h3 text-center mt-5 mb-0">Титановые ледобуры Ильяса Мусеева от производителя</h1>
-    </div>
+    <?php $offerLayout = "rail"; $offerTitle = "Наша продукция"; include_once "productOfferView.php"; ?>
+
     <?php include_once "pageQuality.php" ?>
-    <?php include_once "productOfferView.php" ?>
+
+    <!-- Почему титан -->
+    <section class="section" aria-labelledby="whyTitle">
+        <div class="container">
+            <div class="section-head section-head--center">
+                <div>
+                    <span class="eyebrow">Преимущества</span>
+                    <h2 class="section-title" id="whyTitle">Почему титановый ледобур</h2>
+                </div>
+            </div>
+            <ul class="features">
+                <li class="feature">
+                    <span class="feature__icon"><?php echo ui_icon("snowflake"); ?></span>
+                    <h3 class="feature__title">Не боится коррозии</h3>
+                    <p>Титан — прочный, коррозионно-стойкий металл: не ржавеет ни в пресной, ни в морской воде.</p>
+                </li>
+                <li class="feature">
+                    <span class="feature__icon"><?php echo ui_icon("feather"); ?></span>
+                    <h3 class="feature__title">Лёгкий и прочный</h3>
+                    <p>Лёгкое высокопрочное изделие — удобно для ходовой рыбалки.</p>
+                </li>
+                <li class="feature">
+                    <span class="feature__icon"><?php echo ui_icon("shield-check"); ?></span>
+                    <h3 class="feature__title">Прослужит долгие годы</h3>
+                    <p>Титан не подвержен коррозии и очень долговечен.</p>
+                </li>
+                <li class="feature">
+                    <span class="feature__icon"><?php echo ui_icon("wrench"); ?></span>
+                    <h3 class="feature__title">Под ваш заказ</h3>
+                    <p>Каждый элемент ледобура оговаривается с клиентом индивидуально.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
 
     <!-- Отзывы покупателей -->
-    <article class="container mt-5 pt-3">
-        <h2 class="text-center mb-4"><a href="/review" class="nounderline text-dark">Отзывы покупателей</a></h2>
-        <div class="container d-block d-md-none">
-            <?php include_once "reviewCarouselMobile.php"; ?>
-        </div>
-        <div class="container d-none d-md-block swiper-container review-container">
-            <?php include_once "reviewCarousel.php"; ?>
-        </div>
-        <div class="container text-center my-3"><a class="btn btn-primary" href="/review">Перейти к отзывам</a></div>
-    </article>
-    <!--/ Отзывы покупателей -->
-
-    <article class="container mt-5 pt-3">
-        <h2 class="text-center mb-4"><a href="/video" class="nounderline text-dark">Оцените ледобур в деле</a></h2>
-        <figure class="figure w-100">
-            <video id="video" class="w-100" style="aspect-ratio:16/9;background:#000" controls playsinline preload="metadata" poster="/images/video-01-cover.webp">
-                <source src="/images/video-01.mp4" type="video/mp4">
-                <p>Ваш браузер не поддерживает воспроизведение видео. <a href="/images/video-01.mp4">Скачать видео</a>.</p>
-            </video>
-            <figcaption class="figure-caption">
-                Предоставлено каналом
-                <noindex>
-                    <a href="https://www.youtube.com/channel/UCdPZE3WEhYMynP162XuPEFQ" rel="nofollow">Рыбалка с Олегом</a>
-                </noindex>
-            </figcaption>
-        </figure>
-        <div class="container text-center my-3"><a class="btn btn-primary" href="/video">Перейти к видео галерее</a></div>
-    </article>
-
-    <article class="container my-5 py-3" style="overflow:hidden">
-        <div class="text-banner">
-            <div class="text-banner__top">
-                <h6 class="text-banner__text p-5">
-                    Каждый элемент ледобура оговаривается с клиентом <strong>индивидуально</strong>.
-                    Благодаря этому покупатель может заказать ледобур <strong>под себя</strong>,
-                    который прослужит <strong>долгие годы</strong>.
-                </h6>
+    <section class="section section--alt" aria-labelledby="reviewsTitle">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Отзывы</span>
+                    <h2 class="section-title" id="reviewsTitle">Что говорят покупатели</h2>
+                </div>
+                <a class="link-arrow" href="/review">Все отзывы <?php echo ui_icon("arrow-right"); ?></a>
             </div>
-            <div class="text-banner__bottom">
-                <h6 class="text-banner__text p-5">
-                    Каждый элемент ледобура оговаривается с клиентом <strong>индивидуально</strong>.
-                    Благодаря этому покупатель может заказать.
-                </h6>
+            <div class="rail rail--reviews">
+                <?php foreach (array_slice($reviewService->getReviews(4, true), 0, 6) as $review) {
+                    include __DIR__ . "/reviewCard.php";
+                } ?>
             </div>
         </div>
-    </article>
+    </section>
 
-    <article class="container d-flex justify-content-center flex-wrap my-3 py-3">
-        <div class="mx-3 my-2 d-flex flex-column seo-badge">
-            <ion-icon name="snow" class="seo-badge__icon my-3 mx-auto text-dark"></ion-icon>
-            <div class="text-primary text-center font-weight-bold">Титан - прочный, коррозионно-стойкий металл</div>
+    <!-- Видео -->
+    <section class="section" aria-labelledby="videoTitle">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Видео</span>
+                    <h2 class="section-title" id="videoTitle">Оцените ледобур в деле</h2>
+                </div>
+                <a class="link-arrow" href="/video">Видеогалерея <?php echo ui_icon("arrow-right"); ?></a>
+            </div>
+            <div class="video-showcase">
+                <figure class="video-player" id="videoPlayer">
+                    <video id="video" playsinline controls preload="metadata" poster="/images/video-01-cover.webp" aria-label="Титановый ледобур Мусеева на рыбалке — видео канала «Рыбалка с Олегом»">
+                        <source src="/images/video-01.mp4" type="video/mp4">
+                        <p>Ваш браузер не поддерживает воспроизведение видео. <a href="/images/video-01.mp4">Скачать видео</a>.</p>
+                    </video>
+                    <span class="video-player__badge" aria-hidden="true"><?php echo ui_icon("play"); ?> 7:43</span>
+                </figure>
+                <div class="video-aside">
+                    <span class="tag">Видео покупателя</span>
+                    <h3 class="video-aside__title">Титановый ледобур в работе на льду</h3>
+                    <p>Обзор от канала
+                        <noindex><a href="https://www.youtube.com/channel/UCdPZE3WEhYMynP162XuPEFQ" rel="nofollow">«Рыбалка с Олегом»</a></noindex>:
+                        как ледобур Мусеева ведёт себя на настоящей рыбалке.</p>
+                    <ul class="video-aside__meta">
+                        <li><?php echo ui_icon("clock"); ?> 7 мин 43 с</li>
+                        <li><?php echo ui_icon("snowflake"); ?> Бурение лунок на льду</li>
+                    </ul>
+                    <a class="btn btn-outline-primary" href="/video"><?php echo ui_icon("play"); ?> Все видео покупателей</a>
+                </div>
+            </div>
         </div>
-        <div class="mx-3 my-2 d-flex flex-column seo-badge">
-            <div class="seo-badge__bg my-3 mx-auto text-dark" style="background-image:url(./assets/thumb_up-24px.svg);"></div>
-            <div class="text-primary text-center font-weight-bold">Прослужит долгие годы</div>
+    </section>
+
+    <!-- Индивидуальный заказ -->
+    <section class="section section--tight">
+        <div class="container">
+            <div class="cta-band">
+                <div class="cta-band__text">
+                    <span class="eyebrow eyebrow--light">Индивидуальный заказ</span>
+                    <h2 class="cta-band__title">Соберём ледобур под вас</h2>
+                    <p>Каждый элемент ледобура оговаривается с клиентом <strong>индивидуально</strong>. Благодаря этому вы получаете ледобур <strong>под себя</strong>, который прослужит <strong>долгие годы</strong>.</p>
+                </div>
+                <div class="cta-band__actions">
+                    <a class="btn btn-light btn-lg" href="tel:<?php echo ui_e($shopConfig->phone()); ?>"><?php echo ui_icon("phone"); ?> <?php echo ui_e(ui_phone($shopConfig->phone())); ?></a>
+                    <a class="btn btn-glass btn-lg" href="mailto:<?php echo ui_e($shopConfig->email()); ?>"><?php echo ui_icon("mail"); ?> Написать</a>
+                </div>
+            </div>
         </div>
-        <div class="mx-3 my-2 d-flex flex-column seo-badge">
-            <ion-icon name="shield-checkmark" class="material-icons seo-badge__icon my-3 mx-auto text-dark"></ion-icon>
-            <div class="text-primary text-center font-weight-bold">Легкое высокопрочное изделие</div>
+    </section>
+
+    <?php include __DIR__ . "/faq.php"; ?>
+
+    <!-- О компании -->
+    <section class="section" aria-labelledby="aboutTitle">
+        <div class="container container--narrow">
+            <span class="eyebrow">С середины 90-х</span>
+            <h2 class="section-title mb-4" id="aboutTitle">О компании</h2>
+            <div class="prose">
+                <?php $companyHistoryCollapsible = true; include "companyHistory.php"; ?>
+            </div>
         </div>
-    </article>
-
-    <article class="container my-5 py-3">
-        <h2 class="text-center mb-4 text-dark">О Компании</h2>
-        <?php $companyHistoryCollapsible = true; include "companyHistory.php"; ?>
-    </article>
-
-    <?php include_once "contactsComponent.html"; ?>
-
-    <div class="mt-5 mb-0 alert alert-black border-0 rounded-0" role="alert">
-        <div class="container">&copy; <?php echo date("Y"); ?> <?php echo htmlspecialchars($shopConfig->legalName(), ENT_QUOTES, 'UTF-8'); ?></div>
-    </div>
-</main>
+    </section>
 <?php include_once "footer.html"; ?>

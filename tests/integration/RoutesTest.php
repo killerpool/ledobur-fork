@@ -167,4 +167,29 @@ class RoutesTest extends TestCase
     {
         $this->assertContains("9 моделей титановых ледобуров и шнеков", self::$site->get("/")[2]);
     }
+
+    public function testLlmsTxtDescribesTheCatalogueFromData()
+    {
+        $response = self::$site->get("/llms.txt");
+        $this->assertSame(200, $response[0]);
+        $this->assertContains("## Каталог", $response[2]);
+        $this->assertContains("/product?name=sport", $response[2]);
+        $this->assertContains("## Частые вопросы", $response[2]);
+        $this->assertNotContains("<html", $response[2]);
+    }
+
+    public function testFaqAndCatalogueMarkupForAnswerEngines()
+    {
+        $home = self::$site->get("/")[2];
+        $this->assertContains('"@type":"FAQPage"', $home);
+        $this->assertContains('"@type":"WebSite"', $home);
+        $this->assertContains('"@type":"VideoObject"', $home);
+        $this->assertContains('<details class="faq__item"', $home, "answers are in the HTML, not loaded by JS");
+        $catalogue = self::$site->get("/product")[2];
+        $this->assertContains('"@type":"ItemList"', $catalogue);
+        $this->assertContains('class="compare-table"', $catalogue);
+        $product = self::$site->get("/product?name=sport")[2];
+        $this->assertContains('class="facts-table"', $product);
+        $this->assertContains("Диаметр лунки", $product);
+    }
 }

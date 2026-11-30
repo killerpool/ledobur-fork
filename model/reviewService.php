@@ -148,6 +148,13 @@ class ReviewService
             : $this->getReviewRating($productName);
     }
 
+    // Звезда из спрайта static/icons.svg; data-name совпадает с прежним именем иконки.
+    static function star($name)
+    {
+        $symbol = array("star" => "star", "star-half-outline" => "star-half", "star-outline" => "star-outline")[$name];
+        return '<svg class="star-icon" data-name="' . $name . '" aria-hidden="true" focusable="false"><use href="/static/icons.svg?v=1#' . $symbol . '"></use></svg>';
+    }
+
     private function buildRating($onSiteOnly, $productName)
     {
         $count = 0;
@@ -169,9 +176,11 @@ class ReviewService
         $rounded = round($rating * 2) / 2;
         $full = (int) floor($rounded);
         $half = $rounded - $full >= 0.5 ? 1 : 0;
-        $ratingElement = str_repeat('<ion-icon class="align-self-center" name="star"></ion-icon>', $full);
-        $ratingElement .= str_repeat('<ion-icon class="align-self-center" name="star-half-outline"></ion-icon>', $half);
-        $ratingElement .= str_repeat('<ion-icon class="align-self-center" name="star-outline"></ion-icon>', 5 - $full - $half);
+        $ratingElement = '<span class="stars" role="img" aria-label="Рейтинг ' . number_format($rating, 1, ',', '') . ' из 5">'
+            . str_repeat(self::star("star"), $full)
+            . str_repeat(self::star("star-half-outline"), $half)
+            . str_repeat(self::star("star-outline"), 5 - $full - $half)
+            . '</span>';
         $declination = Util::declOfNum($count, array("отзыв", "отзыва", "отзывов"));
         return new ReviewRating($ratingElement, $count, $rating, $declination);
     }

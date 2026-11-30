@@ -1,23 +1,11 @@
-<div class="alert alert-primary" role="alert">
-    Помимо всех преимуществ, присущих прочим ледобурам производства нашей компании, у титановых ледобуров есть две
-    выдающиеся характеристики:
-    <ul>
-        <li>чрезвычайно низкий вес и высокая прочность;</li>
-        <li>титан не подвержен коррозии и очень долговечен.</li>
-    </ul>
-</div>
-<div class="container py-3">
-    <h2 class="text-center mt-4 mb-3">Другие ледобуры</h2>
-    <!-- mobile -->
-    <div class="d-block d-md-none swiper-container product-container">
-        <div class="swiper-wrapper">
-            <?php include_once "productOfferMobileView.php" ?>
-        </div>
-        <div class="swiper-button-next product-button-next"></div>
-        <div class="swiper-button-prev product-button-prev"></div>
-    </div>
-    <!-- desktop -->
-    <div class="justify-content-center d-none d-md-flex flex-wrap">
-        <?php include_once "productOfferDesktopView.php" ?>
+<div class="callout">
+    <span class="callout__icon"><?php echo ui_icon("shield-check"); ?></span>
+    <div>
+        <p class="mb-2">Помимо всех преимуществ, присущих прочим ледобурам производства нашей компании, у титановых ледобуров есть две
+        выдающиеся характеристики:</p>
+        <ul class="check-list mb-0">
+            <li><?php echo ui_icon("check"); ?><span>чрезвычайно низкий вес и высокая прочность;</span></li>
+            <li><?php echo ui_icon("check"); ?><span>титан не подвержен коррозии и очень долговечен.</span></li>
+        </ul>
     </div>
 </div>

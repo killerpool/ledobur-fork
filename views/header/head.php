@@ -4,6 +4,7 @@ require_once __DIR__ . "/../../model/productService.php";
 require_once __DIR__ . "/../../model/reviewService.php";
 require_once __DIR__ . "/../../model/seoMeta.php";
 require_once __DIR__ . "/../../model/shopConfig.php";
+require_once __DIR__ . "/../../model/ui.php";
 
 use model\ProductService as ProductService;
 use model\ReviewService as ReviewService;
@@ -61,23 +62,22 @@ if (!function_exists("seoEscape")) {
     <meta property="og:site_name" content="<?php echo seoEscape($shopConfig->siteName()); ?>">
     <meta name="twitter:card" content="summary_large_image">
     <?php } ?>
-    <?php if ($isHomePage) { /* Большой баннер виден только с 768px (d-md-flex), телефону он не нужен. */ ?>
+    <?php if ($isHomePage) { /* Фото баннера — только с 768px; на телефоне баннер на градиенте, первым экраном грузится текст. */ ?>
     <link rel="preload" as="image" href="/images/header-bur.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
-    <!-- На телефоне первым видно видео «Оцените наше качество»: его постер нужен сразу. -->
-    <link rel="preload" as="image" href="/images/bur-cover.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
     <?php } ?>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Oswald&family=Rubik+Mono+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/swiper.min.css">
+    <!-- Две гарнитуры: Manrope — заголовки и интерфейс, Inter — текст. Rubik Mono One — только буквы логотипа (text=). -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap&text=<?php echo rawurlencode($shopConfig->brand() . mb_strtoupper($shopConfig->brand())); ?>" rel="stylesheet">
     <link rel="stylesheet" href="/static/plyr.css">
     <link rel="stylesheet" href="/static/styles.css?v=20261129c">
+    <link rel="stylesheet" href="/static/theme.css?v=1">
+    <meta name="theme-color" content="#1c1640">
     <link rel="icon" href="/images/favicon/favicon-32.png" sizes="32x32">
     <link rel="icon" href="/images/favicon/favicon-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/images/favicon/favicon-180.png">
     <meta name="msapplication-TileImage" content="/images/favicon/favicon-270.png">
-    <script type="module" src="https://unpkg.com/ionicons@5.0.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule="" src="https://unpkg.com/ionicons@5.0.0/dist/ionicons/ionicons.js"></script>
 </head>
 
 <body>

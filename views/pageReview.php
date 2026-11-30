@@ -58,8 +58,8 @@ if (!is_null($reviewError)) {
     echo '<div class="container">
 		<div class="alert alert-danger alert-dismissible fade show" role="alert">
 				<strong>Отзыв не отправлен.</strong> ' . seoEscape($reviewError) . '
-				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-				<span aria-hidden="true">&times;</span>
+				<button type="button" class="close" data-dismiss="alert" aria-label="Закрыть">
+				' . ui_icon("x") . '
 			</button>
 		</div>
 	</div>';
@@ -67,55 +67,74 @@ if (!is_null($reviewError)) {
     echo '<div class="container">
 		<div class="alert alert-success alert-dismissible fade show" role="alert">
 				<strong>Спасибо!</strong> Ваш отзыв будет принят и размещён на сайте.
-				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
-				<span aria-hidden="true">&times;</span>
+				<button type="button" class="close" data-dismiss="alert" aria-label="Закрыть">
+				' . ui_icon("x") . '
 			</button>
 		</div>
 	</div>';
 }
 ?>
-<nav aria-label="breadcrumb" class="container pl-0">
-    <ol class="breadcrumb bg-white">
-        <li class="breadcrumb-item"><a href="/">Главная</a></li>
-        <?php if (is_null($reviewPageProduct)) { ?>
-            <li class="breadcrumb-item active" aria-current="page">Отзывы</li>
-        <?php } else { ?>
-            <li class="breadcrumb-item"><a href="/review">Отзывы</a></li>
-            <li class="breadcrumb-item active" aria-current="page"><?php echo seoEscape($reviewPageProduct->getSeoName()); ?></li>
-        <?php } ?>
-    </ol>
-</nav>
-<div class="container my-5 border-bottom">
-    <h1 class="h2 text-center mb-5">Отзывы покупателей<?php echo is_null($reviewPageProduct) ? "" : ": " . seoEscape($reviewPageProduct->getSeoName()); ?></h1>
-    <div class="d-flex flex-row justify-content-center flex-wrap">
-        <a href="#" class="btn btn-primary btn-order-fill m-2" data-toggle="modal" data-target="#modalReview">Написать отзыв</a>
-        <a href="/product" class="btn btn-primary m-2">Каталог ледобуров</a>
-    </div>
-    <div class="d-flex flex-row justify-content-between flex-wrap my-3">
-        <?php echo $reviewService->getMenu(1, $product); ?>
-    </div>
-    <?php
-    $reviewItemClass = "my-5 py-3";
-    $reviewItemIds = true;
-    foreach ($reviewService->getReviews(1, false, $product) as $review) {
-        include __DIR__ . "/reviewItem.php";
+<?php
+$crumbs = is_null($reviewPageProduct) ? array(array("Отзывы", NULL)) : array(array("Отзывы", "/review"), array($reviewPageProduct->getSeoName(), NULL));
+include __DIR__ . "/breadcrumbs.php";
+?>
+<?php
+$reviewList = $reviewService->getReviews(1, false, $product);
+$reviewDistribution = array(5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0);
+foreach ($reviewList as $reviewEntry) {
+    if (isset($reviewDistribution[(int) $reviewEntry->rating])) {
+        $reviewDistribution[(int) $reviewEntry->rating]++;
     }
-    ?>
+}
+$reviewTotal = array_sum($reviewDistribution);
+$reviewAverage = $reviewTotal > 0 ? array_sum(array_map(function ($stars, $count) { return $stars * $count; }, array_keys($reviewDistribution), $reviewDistribution)) / $reviewTotal : 0;
+?>
+<div class="container page-head">
+    <h1 class="page-title">Отзывы покупателей<?php echo is_null($reviewPageProduct) ? "" : ": " . seoEscape($reviewPageProduct->getSeoName()); ?></h1>
 </div>
-<div class="container my-5 pb-5 border-bottom text-secondary">
-    Отзывы покупателей с сайта <noindex><a href="https://museev-i-m.tiu.ru/testimonials" rel="nofollow">Товары и услуги</a></noindex>
+<div class="container reviews-layout">
+    <aside class="rating-summary">
+        <div class="rating-summary__score">
+            <strong><?php echo number_format($reviewAverage, 1, ",", ""); ?></strong>
+            <div>
+                <span class="product__rating"><?php echo str_repeat(model\ReviewService::star("star"), (int) round($reviewAverage)) . str_repeat(model\ReviewService::star("star-outline"), 5 - (int) round($reviewAverage)); ?></span>
+                <span class="text-muted"><?php echo Util::declOfNum($reviewTotal, array("%d отзыв", "%d отзыва", "%d отзывов")); ?></span>
+            </div>
+        </div>
+        <ul class="rating-bars">
+            <?php foreach ($reviewDistribution as $stars => $count) { ?>
+                <li><span><?php echo $stars; ?> <?php echo ui_icon("star", "text-accent"); ?></span><span class="rating-bars__track"><span style="width:<?php echo $reviewTotal > 0 ? round($count / $reviewTotal * 100) : 0; ?>%"></span></span><span class="text-muted"><?php echo $count; ?></span></li>
+            <?php } ?>
+        </ul>
+        <a href="#" class="btn btn-primary btn-block btn-order-fill" data-toggle="modal" data-target="#modalReview"><?php echo ui_icon("pencil"); ?> Написать отзыв</a>
+        <a href="/product" class="btn btn-ghost btn-block">Каталог ледобуров</a>
+    </aside>
+    <div class="reviews-main">
+        <div class="chips review-filter" aria-label="Фильтр по товару">
+            <?php echo ui_quotes($reviewService->getMenu(1, $product)); ?>
+        </div>
+        <div class="review-list" data-paginate="10">
+            <?php
+            $reviewItemClass = "";
+            $reviewItemIds = true;
+            foreach ($reviewList as $review) {
+                include __DIR__ . "/reviewItem.php";
+            }
+            ?>
+        </div>
+        <p class="source-note">
+            Отзывы покупателей с сайта <noindex><a href="https://museev-i-m.tiu.ru/testimonials" rel="nofollow">Товары и услуги</a></noindex>
+        </p>
+    </div>
 </div>
-<button type="button" class="btn btn-primary button-scroll-top">
-    <ion-icon name="arrow-up-outline"></ion-icon>
-</button>
 <!-- Modal -->
 <div class="modal fade" id="modalReview" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Написать отзыв</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">
+                    <?php echo ui_icon("x"); ?>
                 </button>
             </div>
             <div class="modal-body">
@@ -157,7 +176,7 @@ if (!is_null($reviewError)) {
                     <div class="cf-turnstile" data-sitekey="<?php echo seoEscape($shopConfig->turnstileSiteKey()); ?>" data-theme="light" data-language="ru" data-callback="onReviewTurnstileSuccess" data-expired-callback="onReviewTurnstileExpired" data-error-callback="onReviewTurnstileExpired"></div>
                     <small id="reviewTurnstileError" class="text-danger" style="display:none;">Подтвердите, что вы не робот, чтобы отправить отзыв.</small>
                 </div>
-                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="modalReviewCancel">Отменить</button>
+                <button type="button" class="btn btn-ghost" data-dismiss="modal" id="modalReviewCancel">Отменить</button>
                 <button type="button" class="btn btn-primary" id="modalReviewSubmit">Отправить</button>
             </div>
         </div>
@@ -188,5 +207,4 @@ if (!is_null($reviewError)) {
 <?php } ?>
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<?php include_once "contactsComponent.html"; ?>
 <?php include_once "footer.html"; ?>

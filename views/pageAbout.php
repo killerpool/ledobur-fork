@@ -30,14 +30,9 @@ array_push($structuredDataNodes, array(
 ));
 $aboutAddress = $shopConfig->address();
 ?>
-<nav aria-label="breadcrumb" class="container pl-0">
-    <ol class="breadcrumb bg-white">
-        <li class="breadcrumb-item"><a href="/">Главная</a></li>
-        <li class="breadcrumb-item active" aria-current="page">О компании</li>
-    </ol>
-</nav>
-<div class="container my-5">
-    <h1 class="h2 text-center mb-4">О компании <?php echo htmlspecialchars($shopConfig->legalName(), ENT_QUOTES, 'UTF-8'); ?></h1>
+<?php $crumbs = array(array("О компании", NULL)); include __DIR__ . "/breadcrumbs.php"; ?>
+<div class="container container--narrow page-head prose">
+    <h1 class="page-title">О компании <?php echo htmlspecialchars($shopConfig->legalName(), ENT_QUOTES, 'UTF-8'); ?></h1>
     <?php $companyHistoryCollapsible = false; include "companyHistory.php"; ?>
     <h2 class="h4 mt-5">Реквизиты</h2>
     <dl class="row">
@@ -64,6 +59,5 @@ $aboutAddress = $shopConfig->address();
     </dl>
 </div>
 <?php
-include_once "contactsComponent.html";
 include_once "footer.html";
 ?>

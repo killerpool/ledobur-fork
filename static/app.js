@@ -60,45 +60,23 @@ function updateImgSrc() {
     }
 }
 
-// preloadImages выключен: Swiper иначе сам скачивает src каждой картинки (PNG), минуя <picture> с WebP
-// и loading="lazy", и на телефоне карусели тянут лишние ~1 МБ.
-function initProductPageCarousel() {
-    new Swiper(".product-container", {
-        preloadImages: false,
-        updateOnImagesReady: false,
-        navigation: {
-            nextEl: ".product-button-next",
-            prevEl: ".product-button-prev",
-        },
-        loop: true
-    });
-}
-
-function initReviewCarousel() {
-    new Swiper(".review-container", {
-        preloadImages: false,
-        updateOnImagesReady: false,
-        slidesPerView: 2,
-        spaceBetween: 30,
-        slidesPerGroup: 2,
-        loop: true,
-        loopFillGroupWithBlank: true,
-        navigation: {
-            nextEl: ".review-button-next",
-            prevEl: ".review-button-prev",
-        },
-    });
-}
-
 function initPlayer() {
     if (!document.getElementById("video")) return;
     var player = new Plyr("#video", {
-        controls: ["play-large", "play", "progress", "current-time", "mute", "volume", "fullscreen"],
+        controls: ["play-large", "play", "progress", "current-time", "duration", "mute", "volume", "settings", "pip", "fullscreen"],
+        settings: ["speed"],
+        speed: { selected: 1, options: [0.75, 1, 1.25, 1.5, 2] },
+        i18n: { play: "Смотреть", pause: "Пауза", mute: "Без звука", unmute: "Со звуком", enterFullscreen: "На весь экран", exitFullscreen: "Свернуть", settings: "Настройки", speed: "Скорость", normal: "Обычная", pip: "Картинка в картинке" },
         captions: {
             active: true
         }
     });
     window.player = player;
+    // Значок длительности на обложке убираем после первого запуска.
+    var figure = document.getElementById("videoPlayer");
+    if (figure && player.on) {
+        player.on("play", function () { figure.classList.add("is-started"); });
+    }
 }
 
 function initTopButton() {
@@ -346,9 +324,9 @@ function hasUrl(text) {
 // Карусели создаём сразу после разбора страницы (скрипты с defer уже выполнены), а не после загрузки
 // всех картинок: на медленном мобильном интернете иначе слайды долго стоят неразмеченными.
 document.addEventListener("DOMContentLoaded", function () {
-    initProductPageCarousel();
-    initReviewCarousel();
     initAutoplayVideos();
+    initStickyHeader();
+    initReviewPagination();
 });
 
 window.addEventListener("load", function (event) {
@@ -360,6 +338,7 @@ window.addEventListener("load", function (event) {
     initContactGoals();
     initOrderSubmit();
     initReviewSubmit();
+    initStickyBuy();
 });
 
 // Фоновые ролики карточек (data-autoplay, preload="none") играют, только пока видны на экране (с запасом 300px
@@ -377,9 +356,9 @@ function playMuted(video) {
     }
 }
 
-// Ролик следующего слайда карусели начинает загружаться, пока смотрят текущий.
+// Ролик следующей карточки ленты начинает загружаться, пока смотрят текущую.
 function preloadNextSlideVideo(video) {
-    var slide = video.closest ? video.closest(".swiper-slide") : null;
+    var slide = video.closest ? video.closest(".rail__item") : null;
     var next = slide ? slide.nextElementSibling : null;
     var nextVideo = next ? next.querySelector("video[data-autoplay]") : null;
     if (nextVideo && nextVideo.getAttribute("preload") === "none") {
@@ -421,6 +400,160 @@ function initAutoplayVideos() {
             autoplayObserver.observe(videos[i]);
         }
     }
+}
+
+// Тень у шапки, когда страница прокручена: шапка «прилипает» к верху экрана.
+function initStickyHeader() {
+    var header = document.getElementById("siteHeader");
+    if (!header) return;
+    var update = function () {
+        header.classList.toggle("is-scrolled", (window.scrollY || document.documentElement.scrollTop) > 8);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+}
+
+// Нижняя панель «Оформить заказ» на телефоне: появляется, когда основная кнопка ушла за верхний край экрана.
+// Нажатие передаётся основной кнопке, поэтому окно заказа и цели аналитики те же.
+function initStickyBuy() {
+    var bar = document.getElementById("stickyBuy");
+    var cta = document.getElementById("orderOpenButton");
+    if (!bar || !cta) return;
+    var button = document.getElementById("stickyBuyButton");
+    var price = document.getElementById("stickyBuyPrice");
+    var source = document.getElementById("productPriceLabel");
+    document.body.classList.add("has-sticky-buy");
+    button.addEventListener("click", function () { cta.click(); });
+    if (source && price && "MutationObserver" in window) {
+        new MutationObserver(function () { price.textContent = source.textContent; })
+            .observe(source, { childList: true, characterData: true, subtree: true });
+    }
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (entries) {
+        var shown = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 0;
+        bar.classList.toggle("is-visible", shown);
+        bar.setAttribute("aria-hidden", shown ? "false" : "true");
+        button.tabIndex = shown ? 0 : -1;
+    }).observe(cta);
+}
+
+// Постраничный вывод отзывов. Без JS видны все отзывы (их же индексируют поисковики); с JS — по 10 на странице,
+// номера страниц и кнопка «Показать ещё». Ссылка /review#review-ID открывает страницу, на которой этот отзыв.
+function initReviewPagination() {
+    var list = document.querySelector("[data-paginate]");
+    if (!list) return;
+    var size = parseInt(list.getAttribute("data-paginate"), 10) || 10;
+    var items = Array.prototype.filter.call(list.children, function (el) { return el.classList.contains("r-item"); });
+    if (items.length <= size) return;
+    var pages = Math.ceil(items.length / size);
+    var params = new URLSearchParams(window.location.search);
+    var page = parseInt(params.get("page"), 10) || 1;
+    var target = window.location.hash.indexOf("#review-") === 0 ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target && target.closest(".r-item")) {
+        page = Math.floor(items.indexOf(target.closest(".r-item")) / size) + 1;
+    }
+    var state = { from: Math.min(Math.max(page, 1), pages), to: 0 };
+    state.to = state.from;
+
+    var nav = document.createElement("nav");
+    nav.className = "pager";
+    nav.setAttribute("aria-label", "Страницы отзывов");
+    list.parentNode.insertBefore(nav, list.nextSibling);
+
+    // label — строка или узел; number === null — неактивный пункт (многоточие, крайняя стрелка).
+    function pageLink(label, number, extra) {
+        var li = document.createElement("li");
+        li.className = "page-item" + (extra || "");
+        var el = document.createElement(number === null ? "span" : "a");
+        el.className = "page-link";
+        el.appendChild(typeof label === "string" ? document.createTextNode(label) : label);
+        if (number !== null) {
+            el.href = "?" + withPage(number);
+            el.setAttribute("data-page", number);
+            if (number === state.to && state.from === state.to) el.setAttribute("aria-current", "page");
+        }
+        li.appendChild(el);
+        return li;
+    }
+
+    function arrow(icon, text) {
+        var frag = document.createDocumentFragment();
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "icon");
+        svg.setAttribute("aria-hidden", "true");
+        var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+        use.setAttribute("href", "/static/icons.svg?v=1#" + icon);
+        svg.appendChild(use);
+        var label = document.createElement("span");
+        label.className = "sr-only";
+        label.textContent = text;
+        frag.appendChild(svg);
+        frag.appendChild(label);
+        return frag;
+    }
+
+    function withPage(number) {
+        var q = new URLSearchParams(window.location.search);
+        if (number > 1) { q.set("page", number); } else { q.delete("page"); }
+        return q.toString();
+    }
+
+    function render() {
+        for (var i = 0; i < items.length; i++) {
+            items[i].hidden = i < (state.from - 1) * size || i >= state.to * size;
+        }
+        var shownTo = Math.min(state.to * size, items.length);
+        var narrow = window.matchMedia && window.matchMedia("(max-width: 575.98px)").matches;
+        var spread = narrow ? 1 : 2;
+        while (nav.firstChild) nav.removeChild(nav.firstChild);
+        var status = document.createElement("p");
+        status.className = "pager__status";
+        status.textContent = "Показаны " + ((state.from - 1) * size + 1) + "–" + shownTo + " из " + items.length;
+        nav.appendChild(status);
+        if (state.to < pages) {
+            var more = document.createElement("button");
+            more.type = "button";
+            more.className = "btn btn-outline-primary btn-block pager__more";
+            more.textContent = "Показать ещё " + Math.min(size, items.length - shownTo);
+            more.addEventListener("click", function () { state.to++; render(); syncUrl(); });
+            nav.appendChild(more);
+        }
+        var ul = document.createElement("ul");
+        ul.className = "pagination";
+        var current = state.to;
+        ul.appendChild(pageLink(arrow("chevron-left", "Назад"), current > 1 ? current - 1 : null, current > 1 ? "" : " disabled"));
+        var last = 0;
+        for (var n = 1; n <= pages; n++) {
+            if (n === 1 || n === pages || Math.abs(n - current) <= spread) {
+                if (last && n - last > 1) ul.appendChild(pageLink("…", null, " disabled"));
+                ul.appendChild(pageLink(String(n), n, n >= state.from && n <= state.to ? " active" : ""));
+                last = n;
+            }
+        }
+        ul.appendChild(pageLink(arrow("chevron-right", "Вперёд"), current < pages ? current + 1 : null, current < pages ? "" : " disabled"));
+        nav.appendChild(ul);
+    }
+
+    function syncUrl() {
+        if (window.history && history.replaceState) {
+            var q = withPage(state.from === state.to ? state.to : state.from);
+            history.replaceState(null, "", window.location.pathname + (q ? "?" + q : ""));
+        }
+    }
+
+    nav.addEventListener("click", function (event) {
+        var link = event.target.closest ? event.target.closest("a[data-page]") : null;
+        if (!link) return;
+        event.preventDefault();
+        state.from = state.to = parseInt(link.getAttribute("data-page"), 10);
+        render();
+        syncUrl();
+        var top = list.getBoundingClientRect().top + window.pageYOffset - 96;
+        window.scrollTo({ top: top, behavior: "smooth" });
+    });
+
+    render();
+    if (target) target.scrollIntoView();
 }
 
 // Для тестов под Node (tests/js); в браузере module не определён.

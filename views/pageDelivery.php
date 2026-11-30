@@ -21,14 +21,9 @@ $structuredDataNodes = array(StructuredData::breadcrumb(array(
     array("Доставка и оплата", NULL)
 )));
 ?>
-<nav aria-label="breadcrumb" class="container pl-0">
-    <ol class="breadcrumb bg-white">
-        <li class="breadcrumb-item"><a href="/">Главная</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Доставка и оплата</li>
-    </ol>
-</nav>
-<div class="container my-5">
-    <h1 class="h2 text-center mb-4">Доставка и оплата</h1>
+<?php $crumbs = array(array("Доставка и оплата", NULL)); include __DIR__ . "/breadcrumbs.php"; ?>
+<div class="container container--narrow page-head prose">
+    <h1 class="page-title">Доставка и оплата</h1>
     <h2 class="h4 mt-4">Изготовление</h2>
     <p>
         Ледобуры и шнеки изготавливаются под заказ.
@@ -58,6 +53,5 @@ $structuredDataNodes = array(StructuredData::breadcrumb(array(
     </p>
 </div>
 <?php
-include_once "contactsComponent.html";
 include_once "footer.html";
 ?>

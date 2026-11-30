@@ -4,7 +4,10 @@ require_once __DIR__ . '/model/bootstrap.php';
 $request_uri = explode('?', $_SERVER['REQUEST_URI'], 2);
 
 // Расширение проверяем у пути, а не у всего адреса: ?x=a.css не делает страницу файлом.
-if (preg_match('/\.(?:png|jpe?g|gif|webp|svg|ico|css|js|mjs|map|woff2?|eot|ttf|otf|mp4|webm|ogg|ogv|mov|m4v|mp3|wav|vtt|txt)$/i', $request_uri[0])) {
+// /llms.txt собирается из данных (описание сайта для ИИ-ассистентов), поэтому идёт раньше проверки расширения.
+if ($request_uri[0] === '/llms.txt') {
+	require './views/llms.php';
+} elseif (preg_match('/\.(?:png|jpe?g|gif|webp|svg|ico|css|js|mjs|map|woff2?|eot|ttf|otf|mp4|webm|ogg|ogv|mov|m4v|mp3|wav|vtt|txt)$/i', $request_uri[0])) {
 	if (PHP_SAPI === 'cli-server') {
 		return false;    // встроенный сервер сам отдаёт файл (или свой 404).
 	}

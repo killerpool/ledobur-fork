@@ -248,7 +248,9 @@ class Product
 	}
 
 	// <picture> с WebP и PNG-запасным вариантом, размеры берутся из файла.
-	function getPictureHtml($class = "", $lazy = true, $extraAttributes = "", $highPriority = false)
+	// $sizes — подсказка браузеру о ширине картинки на странице; при наличии product-NAME@2x.webp
+	// он сам выбирает 600 или 1200 px (на телефоне в карточке — маленький файл, на ретине в товаре — большой).
+	function getPictureHtml($class = "", $lazy = true, $extraAttributes = "", $highPriority = false, $sizes = "(min-width: 768px) 300px, 50vw")
 	{
 		$base = __DIR__ . "/../images/product-" . $this->name;
 		$url = $this->getImageUrl();
@@ -259,6 +261,9 @@ class Product
 			. ($highPriority ? ' fetchpriority="high"' : '') . ($extraAttributes !== "" ? ' ' . $extraAttributes : '') . '>';
 		if (!is_file($base . ".webp")) {
 			return $img;
+		}
+		if (is_file($base . "@2x.webp")) {
+			return '<picture><source srcset="' . $url . '.webp 600w, ' . $url . '@2x.webp 1200w" sizes="' . $sizes . '" type="image/webp">' . $img . '</picture>';
 		}
 		return '<picture><source srcset="' . $url . '.webp" type="image/webp">' . $img . '</picture>';
 	}

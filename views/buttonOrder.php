@@ -44,16 +44,8 @@ if ($orderKind !== "") {
 }
 ?>
 
-<div class="mb-5 mt-3">
-    <div class="row">
-        <div class="col-sm-6">
-            <a href="#" id="orderOpenButton" class="btn btn-primary btn-order-fill btn-lg mt-2 w-100" data-brand="<?php echo htmlspecialchars(model\ShopConfig::get()->brand(), ENT_QUOTES, 'UTF-8'); ?>" data-category="<?php echo htmlspecialchars($product->getCategoryLabel(), ENT_QUOTES, 'UTF-8'); ?>" data-toggle="modal" data-target="#modalOrder">Оформить заказ</a>
-        </div>
-        <div class="col-sm-auto mb-3">
-            <h3 class="mr-5 mt-2"><span id="productPriceLabel"><?php echo $orderConfig->getPriceLabel(); ?></span></h3>
-        </div>
-    </div>
-</div>
+<a href="#" id="orderOpenButton" class="btn btn-primary btn-lg btn-block buy-box__cta" data-brand="<?php echo htmlspecialchars(model\ShopConfig::get()->brand(), ENT_QUOTES, 'UTF-8'); ?>" data-category="<?php echo htmlspecialchars($product->getCategoryLabel(), ENT_QUOTES, 'UTF-8'); ?>" data-toggle="modal" data-target="#modalOrder">Оформить заказ</a>
+<p class="buy-box__hint">После заказа с вами свяжутся для уточнения деталей и оплаты.</p>
 
 
 <!-- Modal -->
@@ -62,8 +54,8 @@ if ($orderKind !== "") {
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Оформить заказ на изготовление</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Закрыть">
+                    <?php echo ui_icon("x"); ?>
                 </button>
             </div>
             <div class="modal-body">
@@ -72,7 +64,7 @@ if ($orderKind !== "") {
                         <?php if ($orderKind !== "") { ?>
                         <strong class="mt-4 mb-2 font-weight-bold" id="modalOrderTitle"><?php echo htmlspecialchars($orderProductValue, ENT_QUOTES, 'UTF-8'); ?></strong>
                         <?php } else { ?>
-                        <strong class="mt-4 mb-2 font-weight-bold" id="modalOrderTitle"><?php echo htmlspecialchars($orderTitle, ENT_QUOTES, 'UTF-8'); ?></strong> 
+                        <strong class="mt-4 mb-2 font-weight-bold" id="modalOrderTitle"><?php echo ui_quotes(htmlspecialchars($orderTitle, ENT_QUOTES, 'UTF-8')); ?></strong> 
                         <label id="modalOrderConfigCode">на <?php echo htmlspecialchars($orderConfig->diameter, ENT_QUOTES, 'UTF-8'); ?> мм</label><label id="modalOrderConfigMode"><?php echo trim((string) $orderConfig->mode) === "" ? "" : ", " . htmlspecialchars(trim((string) $orderConfig->mode), ENT_QUOTES, 'UTF-8'); ?></label>
                         <?php } ?>
                         <br/>
@@ -124,7 +116,7 @@ if ($orderKind !== "") {
                     <div class="cf-turnstile" data-sitekey="<?php echo htmlspecialchars((string) model\ShopConfig::get()->turnstileSiteKey(), ENT_QUOTES, 'UTF-8'); ?>" data-theme="light" data-language="ru" data-callback="onOrderTurnstileSuccess" data-expired-callback="onOrderTurnstileExpired" data-error-callback="onOrderTurnstileError"></div>
                     <small id="turnstileError" class="text-danger" style="display:none;">Подтвердите, что вы не робот, чтобы оформить заказ.</small>
                 </div>
-                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="modalOrderCancel">Отменить</button>
+                <button type="button" class="btn btn-ghost" data-dismiss="modal" id="modalOrderCancel">Отменить</button>
                 <button type="button" class="btn btn-primary" id="modalOrderSubmit">Отправить</button>
             </div>
         </div>

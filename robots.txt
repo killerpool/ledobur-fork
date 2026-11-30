@@ -8,7 +8,10 @@ Disallow: /products/
 Disallow: /cgi-bin/
 Disallow: /docs/
 
+# Яндекс — основной поисковик аудитории. Эта группа действует для всех роботов Яндекса,
+# включая те, что собирают данные для ответов Нейро и Алисы.
 User-agent: Yandex
+Allow: /llms.txt
 Disallow: /hive
 Disallow: /login
 Disallow: /logout
@@ -19,5 +22,28 @@ Disallow: /cgi-bin/
 Disallow: /docs/
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&_openstat&from
 Clean-param: d&mod /product
+
+# ИИ-поиск и ассистенты (ответы со ссылкой на сайт): открыты те же страницы, что и для поисковиков.
+# Краткое описание сайта для них — https://ledobur.com/llms.txt
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /llms.txt
+Disallow: /hive
+Disallow: /login
+Disallow: /logout
+Disallow: /model/
+Disallow: /views/
+Disallow: /products/
+Disallow: /cgi-bin/
+Disallow: /docs/
 
 Sitemap: https://ledobur.com/sitemap.xml

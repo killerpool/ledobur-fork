@@ -1,19 +1,38 @@
 <?php
 include "header/head.php";
-$heroEmail = htmlspecialchars($shopConfig->email(), ENT_QUOTES, 'UTF-8');
+$heroEmail = ui_e($shopConfig->email());
+// Средняя оценка по всем отзывам покупателей (без ответов продавца) для строки доверия в баннере.
+$heroRatings = array();
+foreach ($reviewService->getReviews(1, false) as $heroReview) {
+    if (!$heroReview->isSeller() && $heroReview->rating >= 1 && $heroReview->rating <= 5) {
+        $heroRatings[] = $heroReview->rating;
+    }
+}
+$heroAverage = count($heroRatings) > 0 ? array_sum($heroRatings) / count($heroRatings) : NULL;
 ?>
-<header>
-    <?php include "header/logo.php"; ?>
-    <div class="d-block d-md-none">
-        <div class="h4 p-3 mb-2 bg-light text-dark hero-note">
-            <p class="mb-2"><small>Изготовим ваши изделия из высокопрочного титана</small></p><small>Подробнее здесь: <a href="mailto:<?php echo $heroEmail; ?>"><?php echo $heroEmail; ?></a></small></div>
-    </div>
-    <div class="image-text d-none d-md-flex hero-bg" style="background-image: url('/images/header-bur.jpg'); background-image: image-set(url('/images/header-bur.webp') type('image/webp'), url('/images/header-bur.jpg') type('image/jpeg')); background-size: cover; background-position: center; height: 75vh;">
-        <div class="container align-self-start py-5">
-            <div class="h3 p-3 mt-3 mb-2 text-dark w-50" style="background-color: rgba(248, 249, 250, 0.85);">
-                <p><small>Изготовим ваши изделия из высокопрочного титана</small></p><small>Подробнее здесь: <a href="mailto:<?php echo $heroEmail; ?>"><?php echo $heroEmail; ?></a></small></div>
-            <p><a href="/product" class="btn btn-purple mt-4">Продукция</a></p>
+<?php include "header/logo.php"; ?>
+<section class="hero">
+    <picture class="hero__media d-none d-md-block">
+        <source srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" media="(max-width: 767px)">
+        <source srcset="/images/header-bur.webp" type="image/webp">
+        <img src="/images/header-bur.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+    </picture>
+    <div class="container hero__inner">
+        <div class="hero__content">
+            <span class="eyebrow eyebrow--light"><?php echo ui_icon("factory"); ?> Собственное производство в Ижевске</span>
+            <h1 class="hero__title">Титановые ледобуры Ильяса Мусеева от производителя</h1>
+            <p class="hero__lead">Лёгкие и высокопрочные, не подвержены коррозии ни в пресной, ни в морской воде. Изготовим и ваши изделия из высокопрочного титана — пишите на <a href="mailto:<?php echo $heroEmail; ?>"><?php echo $heroEmail; ?></a></p>
+            <div class="hero__actions">
+                <a href="/product" class="btn btn-primary btn-lg"><?php echo ui_icon("grid"); ?> Смотреть каталог</a>
+                <a href="/review" class="btn btn-glass btn-lg">
+                    <?php if (!is_null($heroAverage)) { ?><?php echo ui_icon("star", "text-accent"); ?> <?php echo number_format($heroAverage, 1, ",", ""); ?> · <?php } ?><?php echo Util::declOfNum(count($heroRatings), array("%d отзыв", "%d отзыва", "%d отзывов")); ?>
+                </a>
+            </div>
+            <ul class="hero__facts">
+                <li><strong>25 лет</strong><span>на рынке</span></li>
+                <li><strong>РФ и СНГ</strong><span>доставка</span></li>
+                <li><strong>Под заказ</strong><span>диаметр и комплектация</span></li>
+            </ul>
         </div>
     </div>
-</header>
-<main>
+</section>
