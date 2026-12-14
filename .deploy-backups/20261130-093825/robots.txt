@@ -1,0 +1,23 @@
+User-agent: *
+Disallow: /hive
+Disallow: /login
+Disallow: /logout
+Disallow: /model/
+Disallow: /views/
+Disallow: /products/
+Disallow: /cgi-bin/
+Disallow: /docs/
+
+User-agent: Yandex
+Disallow: /hive
+Disallow: /login
+Disallow: /logout
+Disallow: /model/
+Disallow: /views/
+Disallow: /products/
+Disallow: /cgi-bin/
+Disallow: /docs/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&_openstat&from
+Clean-param: d&mod /product
+
+Sitemap: https://ledobur.com/sitemap.xml

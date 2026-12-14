@@ -131,7 +131,7 @@ class ProductTest extends TestCase
         $this->assertSame("/images/product-sport", $sport->getImageUrl());
         $this->assertSame("/images/product-sport-lrg", $sport->getImageUrl("lrg"));
         $html = $sport->getPictureHtml("cls", true, 'data-x="1"', true);
-        $this->assertContains('src="/images/product-sport.png"', $html);
+        $this->assertMatches('#src="/images/product-sport\.png\?v=\d+"#', $html, "png carries a cache-busting version");
         $this->assertContains('fetchpriority="high"', $html);
         $this->assertContains('data-x="1"', $html);
         $this->assertContains('loading="lazy"', $html);
@@ -142,7 +142,7 @@ class ProductTest extends TestCase
     {
         $real = new ProductService();
         $html = $real->getProduct("sport")->getPictureHtml();
-        $this->assertContains('<source srcset="/images/product-sport.webp 600w, /images/product-sport@2x.webp 1200w" sizes="', $html);
+        $this->assertMatches('#<source srcset="/images/product-sport\.webp\?v=\d+ 600w, /images/product-sport@2x\.webp\?v=\d+ 1200w" sizes="#', $html);
         $this->assertTrue($real->getProduct("sport")->hasLarge());
         $this->assertFalse($real->getProduct("standard")->hasLarge());
     }

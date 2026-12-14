@@ -257,15 +257,20 @@ class Product
 		$alt = htmlspecialchars($this->getSeoName(), ENT_QUOTES, 'UTF-8');
 		$size = is_file($base . ".png") ? getimagesize($base . ".png") : false;
 		$sizeAttributes = $size !== false ? ' width="' . $size[0] . '" height="' . $size[1] . '"' : '';
-		$img = '<img src="' . $url . '.png"' . $sizeAttributes . ' alt="' . $alt . '" class="' . $class . '" loading="' . ($lazy ? 'lazy' : 'eager') . '" decoding="async"'
+		// ?v=<время изменения файла>: картинки кешируются на 7 дней, без версии браузер показывает старое фото после замены.
+		$v = function ($suffix) use ($base) {
+			$mtime = @filemtime($base . $suffix);
+			return $mtime ? "?v=" . $mtime : "";
+		};
+		$img = '<img src="' . $url . '.png' . $v(".png") . '"' . $sizeAttributes . ' alt="' . $alt . '" class="' . $class . '" loading="' . ($lazy ? 'lazy' : 'eager') . '" decoding="async"'
 			. ($highPriority ? ' fetchpriority="high"' : '') . ($extraAttributes !== "" ? ' ' . $extraAttributes : '') . '>';
 		if (!is_file($base . ".webp")) {
 			return $img;
 		}
 		if (is_file($base . "@2x.webp")) {
-			return '<picture><source srcset="' . $url . '.webp 600w, ' . $url . '@2x.webp 1200w" sizes="' . $sizes . '" type="image/webp">' . $img . '</picture>';
+			return '<picture><source srcset="' . $url . '.webp' . $v(".webp") . ' 600w, ' . $url . '@2x.webp' . $v("@2x.webp") . ' 1200w" sizes="' . $sizes . '" type="image/webp">' . $img . '</picture>';
 		}
-		return '<picture><source srcset="' . $url . '.webp" type="image/webp">' . $img . '</picture>';
+		return '<picture><source srcset="' . $url . '.webp' . $v(".webp") . '" type="image/webp">' . $img . '</picture>';
 	}
 
 	function hasLarge()

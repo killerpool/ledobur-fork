@@ -72,7 +72,7 @@ if (!function_exists("seoEscape")) {
     <link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap&text=<?php echo rawurlencode($shopConfig->brand() . mb_strtoupper($shopConfig->brand())); ?>" rel="stylesheet">
     <link rel="stylesheet" href="/static/plyr.css">
     <link rel="stylesheet" href="/static/styles.css?v=20261129c">
-    <link rel="stylesheet" href="/static/theme.css?v=1">
+    <link rel="stylesheet" href="/static/theme.css?v=20261130">
     <meta name="theme-color" content="#1c1640">
     <link rel="icon" href="/images/favicon/favicon-32.png" sizes="32x32">
     <link rel="icon" href="/images/favicon/favicon-192.png" sizes="192x192">

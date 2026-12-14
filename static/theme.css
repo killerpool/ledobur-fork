@@ -221,6 +221,9 @@ label, .field-label { font-weight: 600; font-size: var(--fs-sm); color: var(--in
   .modal-footer .btn { flex: 1; }
 }
 .alert { border-radius: var(--radius); border: 0; padding: 1rem 1.25rem; margin: 1rem 0; }
+/* Крестик по центру высоты и с отступом от края — без отрицательных полей общего .close. */
+.alert-dismissible { padding-right: 3.5rem; }
+.alert-dismissible .close { top: 50%; right: 0.75rem; transform: translateY(-50%); margin: 0 !important; }
 .alert-success { background: #e8f6ee; color: #0f5a2c; }
 .alert-danger { background: #fdecec; color: #8a1c1c; }
 .alert-primary { background: var(--brand-50); color: var(--ink-2); }
